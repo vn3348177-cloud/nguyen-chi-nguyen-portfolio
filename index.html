@@ -572,6 +572,45 @@
   }
   .xl-quick-btn:hover{background:#155934;}
 
+  /* ===== NÂNG CẤP BẢNG QUẢN LÝ GOOGLE DRIVE & TẢI FILE ADMIN ===== */
+  .lp-upload-row{display:flex;align-items:center;gap:6px;margin-top:4px;}
+  .lp-upload-btn{
+    flex:1;background:#1D6F42;color:#fff;border:none;padding:8px 10px;border-radius:3px;
+    font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
+  }
+  .lp-upload-btn:hover{background:#155934;}
+  .lp-file-pill{
+    display:none;margin-top:5px;padding:6px 8px;background:#EDF7F1;border:1px solid #B7DEC8;
+    border-radius:3px;font-size:12px;color:#145331;align-items:center;justify-content:space-between;gap:6px;
+  }
+  .lp-file-pill.show{display:flex;}
+  .lp-file-pill button{
+    background:none;border:none;color:#922B21;font-weight:700;cursor:pointer;padding:0 4px;font-size:13px;
+  }
+  #lpStatus{
+    display:none;margin-top:8px;padding:7px 9px;border-radius:3px;font-size:12px;line-height:1.4;
+  }
+  #lpStatus.err{display:block;background:#FDEDEC;border:1px solid #F5B7B1;color:#922B21;}
+  #lpStatus.ok{display:block;background:#EDF7F1;border:1px solid #B7DEC8;color:#145331;}
+
+  .drv-embed-box{
+    margin-top:14px;border:1px solid #C5D3DF;border-radius:4px;overflow:hidden;
+    background:#fff;box-shadow:0 6px 18px rgba(19,34,56,.08);
+  }
+  .drv-embed-bar{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    padding:9px 13px;background:#132238;color:#fff;font-size:13px;
+  }
+  .drv-embed-bar strong{font-size:13.5px;color:#fff;}
+  .drv-embed-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .drv-embed-actions a,.drv-embed-actions button{
+    background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28);
+    padding:5px 10px;border-radius:3px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;
+  }
+  .drv-embed-actions a:hover,.drv-embed-actions button:hover{background:rgba(255,255,255,.26);}
+  .drv-embed-frame{width:100%;height:78vh;min-height:540px;border:0;display:block;background:#F8FAFC;}
+
+
   @media (max-width:640px){
     .xl-header{padding:9px 10px;}
     .xl-toolbar{padding:7px 8px;}
@@ -1303,17 +1342,24 @@
 
 
 <div id="linkPanel" role="region" aria-label="Quản lý Google Drive">
-  <div class="lp-head"><span>🔗 Quản lý Google Drive</span><button type="button" class="lp-x" id="lpClose" title="Đóng">✕</button></div>
-  <label for="lpUrl">1. Dán link chia sẻ (Drive / Docs)</label>
-  <input id="lpUrl" type="url" placeholder="https://drive.google.com/drive/folders/…">
+  <div class="lp-head"><span>🔗 Quản lý Google Drive &amp; Tệp bài học</span><button type="button" class="lp-x" id="lpClose" title="Đóng">✕</button></div>
+  <label for="lpUrl">1. Dán link Google Drive / Docs / Sheets / Slides</label>
+  <input id="lpUrl" type="url" placeholder="Link thư mục, file Drive, Google Sheets, Google Docs…">
   <label for="lpSel">2. Gắn vào</label>
   <select id="lpSel"></select>
   <label for="lpName">3. Tên bài (không bắt buộc)</label>
-  <input id="lpName" type="text" placeholder="Bỏ trống = lấy tên thư mục Drive">
-  <label for="lpWordFile">4. Đường dẫn file Word (.docx) hoặc Excel (.xlsx) riêng của bài</label>
-  <input id="lpWordFile" type="text" placeholder="VD: files/bai-1.docx">
-  <div class="row"><button type="button" id="lpApply" class="primary">✔ Thêm vào web</button><button type="button" id="lpClear" title="Gỡ link của bài đang chọn">Xoá link</button></div>
-  <small>Xong bấm <b>💾 Lưu</b>. Thư mục cần chia sẻ “Bất kỳ ai có đường liên kết”.</small>
+  <input id="lpName" type="text" placeholder="Bỏ trống = tự lấy tên từ Drive / tên file">
+  <label>4. Hoặc tải file Excel / Word trực tiếp từ máy (lưu lên web)</label>
+  <div class="lp-upload-row">
+    <button type="button" id="lpPickFile" class="lp-upload-btn">📤 Chọn file Excel / Word từ máy…</button>
+    <input type="file" id="lpFileInput" accept=".xlsx,.xls,.xlsm,.csv,.docx,.doc,.pdf" style="display:none">
+  </div>
+  <div id="lpFilePill" class="lp-file-pill"><span id="lpFileLabel"></span><button type="button" id="lpFileClear" title="Bỏ chọn file">✕</button></div>
+  <label for="lpWordFile" style="margin-top:6px;font-weight:500;opacity:.85;">Hoặc đường dẫn file trên máy chủ (tuỳ chọn)</label>
+  <input id="lpWordFile" type="text" placeholder="VD: files/bai-6.xlsx (để trống nếu dùng Drive hoặc tải từ máy)">
+  <div id="lpStatus"></div>
+  <div class="row"><button type="button" id="lpApply" class="primary">✔ Thêm vào web</button><button type="button" id="lpClear" title="Gỡ link &amp; file của bài đang chọn">Xoá link</button></div>
+  <small>Xong bấm <b>💾 Lưu</b>. Link Drive cần chia sẻ “Bất kỳ ai có đường liên kết”.</small>
 </div>
 <div id="editBar" role="toolbar" aria-label="Quản trị">
   <span class="msg" id="editMsg"></span>
@@ -3215,8 +3261,145 @@
   };
 
 
+
+  // ===== PHÂN TÍCH MỌI ĐỊNH DẠNG LINK GOOGLE DRIVE / DOCS / SHEETS / SLIDES =====
+  window.ADMIN_UPLOADED_FILES = window.ADMIN_UPLOADED_FILES || {};
+
+  window.parseGoogleDriveLink = function(rawUrl){
+    const s = String(rawUrl || '').trim();
+    if(!s) return null;
+    let m;
+    if((m = s.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?(?:mobile\/)?folders\/([\w-]+)/i))) return { type: 'folder', id: m[1], url: s };
+    if((m = s.match(/docs\.google\.com\/document\/(?:u\/\d+\/)?d\/([\w-]+)/i))) return { type: 'gdoc', id: m[1], url: s };
+    if((m = s.match(/docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]+)/i))) return { type: 'gsheet', id: m[1], url: s };
+    if((m = s.match(/docs\.google\.com\/presentation\/(?:u\/\d+\/)?d\/([\w-]+)/i))) return { type: 'gslide', id: m[1], url: s };
+    if((m = s.match(/drive\.google\.com\/file\/(?:u\/\d+\/)?d\/([\w-]+)/i))) return { type: 'file', id: m[1], url: s };
+    if((m = s.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([\w-]+)/i))) return { type: 'file', id: m[1], url: s };
+    return null;
+  };
+
+  async function renderDriveResourceInto(body, parsed, wsKey){
+    if(!parsed) return;
+    const { type, id, url } = parsed;
+
+    // 1. Thư mục Google Drive
+    if(type === 'folder'){
+      const drvWrap = document.createElement('div');
+      drvWrap.style.marginTop = '16px';
+      drvWrap.innerHTML = '<h4 style="margin:0 0 8px;font-size:14.5px;color:var(--navy);">📁 Duyệt tệp trực tiếp trong thư mục Google Drive của bài thực hành:</h4>';
+      const panel = document.createElement('div');
+      panel.className = 'drive-panel';
+      panel.style.marginTop = '0';
+      panel.dataset.href = url;
+      driveState.set(panel, { path:[{ id, name:'Thư mục báo cáo' }], files:[] });
+      drvWrap.appendChild(panel);
+      body.appendChild(drvWrap);
+      dvLoad(panel);
+      return;
+    }
+
+    // 2. Google Sheets -> tự động tải bản .xlsx đọc đầy đủ mọi ô, có fallback iframe Google Sheets
+    if(type === 'gsheet'){
+      const host = document.createElement('div');
+      host.style.marginTop = '14px';
+      host.innerHTML = '<div class="dv-msg">📊 Đang tải Google Sheets để hiển thị đầy đủ 100% mọi ô…</div>';
+      body.appendChild(host);
+      try {
+        const metaUrl = 'https://www.googleapis.com/drive/v3/files/' + id + '?supportsAllDrives=true&fields=name&key=' + DRIVE_API_KEY;
+        let fName = 'Google-Sheet.xlsx';
+        try { const mr = await fetch(metaUrl); const mj = await mr.json(); if(mr.ok && mj.name) fName = mj.name + '.xlsx'; } catch(_){}
+        const expUrl = 'https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&key=' + DRIVE_API_KEY;
+        const r = await fetch(expUrl);
+        if(!r.ok) throw new Error('Drive API ' + r.status);
+        const buf = await r.arrayBuffer();
+        host.innerHTML = '';
+        await renderExcelViewerInto(host, new Uint8Array(buf), fName, wsKey);
+      } catch(_) {
+        host.innerHTML =
+          '<div class="drv-embed-box">' +
+            '<div class="drv-embed-bar"><strong>📊 Google Sheets (Xem trực tiếp từ Drive)</strong>' +
+              '<div class="drv-embed-actions"><a href="https://docs.google.com/spreadsheets/d/' + id + '/edit" target="_blank" rel="noopener">🔗 Mở trong Google Sheets ↗</a></div>' +
+            '</div>' +
+            '<iframe class="drv-embed-frame" src="https://docs.google.com/spreadsheets/d/' + id + '/preview" allow="autoplay" title="Google Sheets"></iframe>' +
+          '</div>';
+      }
+      return;
+    }
+
+    // 3. Google Slides
+    if(type === 'gslide'){
+      const box = document.createElement('div');
+      box.className = 'drv-embed-box';
+      box.innerHTML =
+        '<div class="drv-embed-bar"><strong>📽️ Google Slides</strong>' +
+          '<div class="drv-embed-actions"><a href="https://docs.google.com/presentation/d/' + id + '/edit" target="_blank" rel="noopener">🔗 Mở trong Google Slides ↗</a></div>' +
+        '</div>' +
+        '<iframe class="drv-embed-frame" src="https://docs.google.com/presentation/d/' + id + '/preview" allowfullscreen title="Google Slides"></iframe>';
+      body.appendChild(box);
+      return;
+    }
+
+    // 4. Tệp Google Drive (drive.google.com/file/d/ID hoặc open?id=ID) -> kiểm tra loại tệp tự động
+    if(type === 'file'){
+      const host = document.createElement('div');
+      host.style.marginTop = '14px';
+      host.innerHTML = '<div class="dv-msg">⏳ Đang tải tệp từ Google Drive…</div>';
+      body.appendChild(host);
+      let meta = null;
+      try {
+        const mr = await fetch('https://www.googleapis.com/drive/v3/files/' + id + '?supportsAllDrives=true&fields=id,name,mimeType,size&key=' + DRIVE_API_KEY);
+        if(mr.ok) meta = await mr.json();
+      } catch(_) {}
+
+      if(meta && meta.mimeType === DV_FOLDER){
+        host.innerHTML = '';
+        await renderDriveResourceInto(host, { type: 'folder', id, url }, wsKey);
+        return;
+      }
+
+      const fName = (meta && meta.name) ? meta.name : 'Tai-lieu-Google-Drive';
+      const mime = (meta && meta.mimeType) ? meta.mimeType : '';
+      const isExcel = /spreadsheet|excel/i.test(mime) || isExcelFileName(fName);
+
+      if(isExcel){
+        try {
+          const dlUrl = mime === 'application/vnd.google-apps.spreadsheet'
+            ? ('https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&key=' + DRIVE_API_KEY)
+            : ('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&key=' + DRIVE_API_KEY);
+          const r = await fetch(dlUrl);
+          if(!r.ok) throw new Error('Drive API ' + r.status);
+          const buf = await r.arrayBuffer();
+          host.innerHTML = '';
+          await renderExcelViewerInto(host, new Uint8Array(buf), isExcelFileName(fName) ? fName : (fName + '.xlsx'), wsKey);
+          return;
+        } catch(_) {
+          // Fallback về khung xem trước Drive nếu file chưa public qua API
+        }
+      }
+
+      // Khung xem trước trực tiếp từ Google Drive (PDF, Word, Excel fallback, ảnh, video...)
+      host.innerHTML =
+        '<div class="drv-embed-box">' +
+          '<div class="drv-embed-bar"><strong>📎 ' + dvEsc(fName) + '</strong>' +
+            '<div class="drv-embed-actions">' +
+              '<a href="https://drive.google.com/uc?export=download&id=' + id + '" target="_blank" rel="noopener">⬇ Tải xuống</a>' +
+              '<a href="' + dvEsc(url) + '" target="_blank" rel="noopener">🔗 Mở trên Google Drive ↗</a>' +
+            '</div>' +
+          '</div>' +
+          '<iframe class="drv-embed-frame" src="https://drive.google.com/file/d/' + id + '/preview" allow="autoplay" title="' + dvEsc(fName) + '"></iframe>' +
+        '</div>';
+    }
+  }
+
+
   async function loadLessonWordBinary(wsKey){
     const cfg = getWordConfig(wsKey);
+    if(window.ADMIN_UPLOADED_FILES && window.ADMIN_UPLOADED_FILES[wsKey]){
+      const up = window.ADMIN_UPLOADED_FILES[wsKey];
+      if(up.bytes && up.bytes.byteLength > 0){
+        return { ok: true, bytes: up.bytes, sig: up.sig, source: up.name, fileName: up.name, cfg };
+      }
+    }
     const cacheKey = wsKey + '::' + cfg.filePath;
     if(WORD_BUFFER_CACHE.has(cacheKey)) return WORD_BUFFER_CACHE.get(cacheKey);
 
@@ -4336,10 +4519,10 @@
     const slot = body.closest('.report-slot');
     const wsKey = explicitWsKey || (slot && slot.dataset.ws) || '';
     const cfg = getWordConfig(wsKey);
-    const docM = link.match(/docs\.google\.com\/document\/d\/([\w-]+)/);
-    const folderM = link.match(/drive\.google\.com\/drive\/folders\/([\w-]+)/);
-    const gdocId = docM ? docM[1] : '';
-    const folderId = folderM ? folderM[1] : '';
+    const parsedDrive = window.parseGoogleDriveLink ? window.parseGoogleDriveLink(link) : null;
+    const gdocId = (parsedDrive && parsedDrive.type === 'gdoc') ? parsedDrive.id : '';
+    const folderId = (parsedDrive && parsedDrive.type === 'folder') ? parsedDrive.id : '';
+    const hasOtherDrive = !!(parsedDrive && parsedDrive.type !== 'gdoc');
 
     body.innerHTML = '';
     injectDirectDownloadButtonsOnCardsAndHeaders();
@@ -4407,7 +4590,7 @@
         } else {
           switchViewerMode(wrap, 'pdf', false);
         }
-      } else if(!folderId) {
+      } else if(!hasOtherDrive) {
         const emptyBox = document.createElement('div');
         emptyBox.className = 'wv-empty-state';
         emptyBox.innerHTML =
@@ -4418,25 +4601,15 @@
         body.appendChild(emptyBox);
       }
 
-      if(folderId){
-        const drvWrap = document.createElement('div');
-        drvWrap.style.marginTop = '16px';
-        drvWrap.innerHTML = '<h4 style="margin:0 0 8px;font-size:14.5px;color:var(--navy);">📁 Duyệt tệp trực tiếp trong thư mục Google Drive của bài thực hành:</h4>';
-        const panel = document.createElement('div');
-        panel.className = 'drive-panel';
-        panel.style.marginTop = '0';
-        panel.dataset.href = link;
-        driveState.set(panel, { path:[{ id:folderId, name:'Thư mục báo cáo' }], files:[] });
-        drvWrap.appendChild(panel);
-        body.appendChild(drvWrap);
-        dvLoad(panel);
+      if(hasOtherDrive){
+        await renderDriveResourceInto(body, parsedDrive, wsKey);
       }
 
       const dlBar = document.createElement('div');
       dlBar.className = 'wv-download-bar';
       const externalLinkHtml = gdocId
         ? '<a class="btn-gdoc-ext" href="https://docs.google.com/document/d/'+gdocId+'/edit" target="_blank" rel="noopener">🔗 Mở trong Google Docs ↗</a>'
-        : (folderId ? '<a class="btn-gdoc-ext" href="'+dvEsc(link)+'" target="_blank" rel="noopener">📁 Mở Google Drive ↗</a>' : '');
+        : (parsedDrive ? '<a class="btn-gdoc-ext" href="'+dvEsc(link)+'" target="_blank" rel="noopener">' + (parsedDrive.type==='gsheet'?'📊 Mở Google Sheets ↗':parsedDrive.type==='folder'?'📁 Mở Google Drive ↗':'🔗 Mở tệp trên Drive ↗') + '</a>' : '');
 
       dlBar.innerHTML =
         '<div class="wv-dl-info">' +
@@ -4537,6 +4710,8 @@
         last.after(v);
       }
       last = v;
+      const thH1 = v.querySelector('h1');
+      if(thH1) thH1.textContent = 'TIN HỌC: BÀI ' + n + (TT[n] ? ' — ' + TT[n] : '');
       v.querySelectorAll('.btn-back').forEach(b=>{ b.textContent='← Quay lại danh sách'; });
       const body = v.querySelector('.report-slot-body');
       if(body) renderReportInto(body, TINHOC_REPORTS[n]);
@@ -4944,7 +5119,13 @@ else{
   getDoc(ref).then(snap=>{
     if(!snap.exists()) return;
     const data=JSON.parse(snap.data().json);
-    try{ if(snap.data().links){ linkOverrides=JSON.parse(snap.data().links)||{}; applyLinks(); } }catch(_){}
+    try{
+      if(snap.data().links){
+        linkOverrides=JSON.parse(snap.data().links)||{};
+        applyLinks();
+        loadAdminFiles();
+      }
+    }catch(_){}
     VIEW_IDS.forEach(id=>{
       if(typeof data[id]!=='string') return;
       const v=$(id); v.innerHTML=data[id];
@@ -4967,51 +5148,170 @@ else{
     lpSel.value=keep||'auto';
     if(typeof lpClearBtn!=='undefined') lpClearBtn.disabled=(lpSel.value==='auto');
   }
-  function curLink(k){ if(k in linkOverrides) return linkOverrides[k]; return /^th\d+$/.test(k)?(TINHOC_REPORTS[+k.slice(2)]||''):(REPORT_FOLDERS[k]||''); }
+  function curLink(k){ if(k in linkOverrides && linkOverrides[k]) return linkOverrides[k]; return /^th\d+$/.test(k)?(TINHOC_REPORTS[+k.slice(2)]||''):(REPORT_FOLDERS[k]||''); }
   function applyLinks(){
     Object.keys(linkOverrides).forEach(k=>{
       if(k.startsWith('name_')){ window.TINHOC_TITLES[+k.slice(7)]=linkOverrides[k]; return; }
       if(k.startsWith('word_')){ CUSTOM_WORD_PATHS[k.slice(5)]=linkOverrides[k]; return; }
+      if(k.startsWith('file_')){ return; }
       if(/^th\d+$/.test(k)) TINHOC_REPORTS[+k.slice(2)]=linkOverrides[k]; else REPORT_FOLDERS[k]=linkOverrides[k]; });
     if(typeof lpSel!=='undefined' && lpSel) rebuildOptions(lpSel.value);
     if(window.ensureReportSlots) window.ensureReportSlots();
   }
+  const pendingFiles = new Map(), removedFiles = new Set();
+  async function gzipToBase64(u8){
+    if(typeof CompressionStream !== 'undefined'){
+      const cs = new CompressionStream('gzip');
+      const w = cs.writable.getWriter(); w.write(u8); w.close();
+      const out = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+      let bin=''; for(let i=0;i<out.length;i++) bin += String.fromCharCode(out[i]);
+      return { gz: true, b64: btoa(bin) };
+    }
+    let bin=''; for(let i=0;i<u8.length;i++) bin += String.fromCharCode(u8[i]);
+    return { gz: false, b64: btoa(bin) };
+  }
+  async function decodeStoredFile(docData){
+    const raw = base64ToUint8Array(docData.b64);
+    if(docData.gz && typeof DecompressionStream !== 'undefined'){
+      const ds = new DecompressionStream('gzip');
+      const w = ds.writable.getWriter(); w.write(raw); w.close();
+      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    }
+    return raw;
+  }
+  async function loadAdminFiles(){
+    const fileKeys = Object.keys(linkOverrides).filter(k => k.startsWith('file_') && linkOverrides[k]);
+    if(!fileKeys.length) return;
+    let loadedAny = false;
+    await Promise.all(fileKeys.map(async fk => {
+      const wsKey = fk.slice(5);
+      try {
+        const s = await getDoc(doc(db, 'site', 'file_' + wsKey));
+        if(!s.exists()) return;
+        const d = s.data();
+        const bytes = await decodeStoredFile(d);
+        let sig = inspectDocSignature(bytes, d.name);
+        if(sig === 'docx' && await isZipXlsx(bytes)) sig = 'xlsx';
+        window.ADMIN_UPLOADED_FILES[wsKey] = { bytes, name: d.name, sig };
+        WORD_BUFFER_CACHE.clear();
+        loadedAny = true;
+      } catch(e){ console.warn('Không nạp được file đính kèm ' + wsKey, e); }
+    }));
+    if(loadedAny && window.ensureReportSlots) window.ensureReportSlots();
+  }
+
   var lpSel=$('lpSel'), lpUrl=$('lpUrl'), lpName=$('lpName'), lpWordFile=$('lpWordFile'), lpClearBtn=$('lpClear'), lpPanel=$('linkPanel');
+  var lpPickBtn=$('lpPickFile'), lpFileInput=$('lpFileInput'), lpFilePill=$('lpFilePill'), lpFileLabel=$('lpFileLabel'), lpFileClear=$('lpFileClear'), lpStatus=$('lpStatus');
+  let stagedFile = null;
+
+  function setLpStatus(text, type){
+    if(!lpStatus) return;
+    if(!text){ lpStatus.className=''; lpStatus.textContent=''; return; }
+    lpStatus.className = type || 'ok';
+    lpStatus.textContent = text;
+  }
+  function clearStagedFile(){
+    stagedFile = null;
+    if(lpFileInput) lpFileInput.value = '';
+    if(lpFilePill) lpFilePill.classList.remove('show');
+    if(lpFileLabel) lpFileLabel.textContent = '';
+  }
+
+  if(lpPickBtn && lpFileInput){
+    lpPickBtn.onclick = () => lpFileInput.click();
+    lpFileInput.onchange = async () => {
+      const f = lpFileInput.files && lpFileInput.files[0];
+      if(!f) return;
+      const buf = await f.arrayBuffer();
+      const u8 = new Uint8Array(buf);
+      const packed = await gzipToBase64(u8);
+      if(packed.b64.length > 900000){
+        setLpStatus('⚠️ Tệp quá lớn sau khi nén (> 700 KB). Hãy dùng link Google Drive ở mục 1 để gắn tệp lớn!', 'err');
+        clearStagedFile();
+        return;
+      }
+      let sig = inspectDocSignature(u8, f.name);
+      if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
+      stagedFile = { bytes: u8, name: f.name, sig, packed };
+      if(lpFileLabel) lpFileLabel.textContent = '📎 ' + f.name + ' (' + Math.max(1, Math.round(u8.byteLength/1024)) + ' KB)';
+      if(lpFilePill) lpFilePill.classList.add('show');
+      setLpStatus('✔ Đã chọn tệp "' + f.name + '". Bấm "✔ Thêm vào web" rồi bấm "💾 Lưu".', 'ok');
+    };
+  }
+  if(lpFileClear) lpFileClear.onclick = () => { clearStagedFile(); setLpStatus(''); };
+
   rebuildOptions('auto');
-  $('btnLinks').onclick=()=>lpPanel.classList.toggle('open');
+  $('btnLinks').onclick=()=>{ lpPanel.classList.toggle('open'); setLpStatus(''); };
   $('lpClose').onclick=()=>lpPanel.classList.remove('open');
   lpSel.onchange=()=>{
+    setLpStatus('');
     lpClearBtn.disabled=(lpSel.value==='auto');
     if(lpSel.value!=='auto'){
       lpUrl.value=curLink(lpSel.value);
       lpName.value=window.TINHOC_TITLES[+lpSel.value.slice(2)]||'';
-      if(lpWordFile) lpWordFile.value=getWordConfig(lpSel.value).filePath||'';
+      if(lpWordFile) lpWordFile.value=CUSTOM_WORD_PATHS[lpSel.value]||'';
     }
   };
   $('lpApply').onclick=async()=>{
+    setLpStatus('');
     const v=lpUrl.value.trim();
     const wf=lpWordFile?lpWordFile.value.trim():'';
-    const m=v.match(/drive\.google\.com\/drive\/folders\/([\w-]+)|docs\.google\.com\/document\/d\/([\w-]+)/);
-    if(!m && !wf){ msg.textContent='Hãy nhập link Google Drive/Docs hoặc đường dẫn file Word (.docx).'; return; }
+    const parsed=v ? window.parseGoogleDriveLink(v) : null;
+    if(v && !parsed){
+      setLpStatus('⚠️ Link Google Drive không hợp lệ. Hãy dán link chia sẻ dạng drive.google.com/drive/folders/…, drive.google.com/file/d/…, docs.google.com/spreadsheets/d/… hoặc docs.google.com/document/d/…', 'err');
+      return;
+    }
+    if(!parsed && !stagedFile && !wf){
+      setLpStatus('⚠️ Hãy dán link Google Drive/Sheets/Docs ở mục 1 hoặc chọn file Excel/Word từ máy ở mục 4.', 'err');
+      return;
+    }
     let k=lpSel.value, n;
     if(k==='auto'){ n=[4,5,6,7].find(i=>!curLink('th'+i)); if(!n){ n=8; while(curLink('th'+n)) n++; } k='th'+n; }
     let name=lpName.value.trim();
-    if(m && !name && /^th\d+$/.test(k) && !window.TINHOC_TITLES[+k.slice(2)]){
-      try{ const r=await fetch('https://www.googleapis.com/drive/v3/files/'+(m[1]||m[2])+'?supportsAllDrives=true&fields=name&key='+DRIVE_API_KEY); const j=await r.json(); if(r.ok&&j.name) name=j.name; }catch(_){}
+    if(parsed && !name && /^th\d+$/.test(k) && !window.TINHOC_TITLES[+k.slice(2)]){
+      try{ const r=await fetch('https://www.googleapis.com/drive/v3/files/'+parsed.id+'?supportsAllDrives=true&fields=name&key='+DRIVE_API_KEY); const j=await r.json(); if(r.ok&&j.name) name=j.name; }catch(_){}
     }
-    if(m) linkOverrides[k]=v;
-    if(wf){ linkOverrides['word_'+k]=wf; WORD_BUFFER_CACHE.clear(); }
+    if(parsed){
+      linkOverrides[k]=v;
+    }
+    if(stagedFile){
+      window.ADMIN_UPLOADED_FILES[k] = { bytes: stagedFile.bytes, name: stagedFile.name, sig: stagedFile.sig };
+      pendingFiles.set(k, { name: stagedFile.name, gz: stagedFile.packed.gz, b64: stagedFile.packed.b64 });
+      removedFiles.delete(k);
+      linkOverrides['file_'+k] = stagedFile.name;
+      delete linkOverrides['word_'+k];
+      delete CUSTOM_WORD_PATHS[k];
+      WORD_BUFFER_CACHE.clear();
+    } else if(wf){
+      linkOverrides['word_'+k]=wf;
+      WORD_BUFFER_CACHE.clear();
+    } else if(parsed){
+      // Nếu gắn link Drive mới mà không nhập đường dẫn file lỗi cũ (vd: "1,XLSX"), xóa đường dẫn lỗi cũ
+      if(linkOverrides['word_'+k] && !/^files\//i.test(linkOverrides['word_'+k])){
+        delete linkOverrides['word_'+k];
+        delete CUSTOM_WORD_PATHS[k];
+      }
+    }
     if(name && /^th\d+$/.test(k)) linkOverrides['name_'+k]=name;
     applyLinks(); rebuildOptions(k);
-    lpUrl.value=''; lpName.value=''; if(lpWordFile) lpWordFile.value=''; lpPanel.classList.remove('open');
+    lpUrl.value=''; lpName.value=''; if(lpWordFile) lpWordFile.value=''; clearStagedFile(); lpPanel.classList.remove('open');
     msg.textContent='Đã gắn vào '+(/^th/.test(k)?'Bài '+k.slice(2):k)+' — nhớ bấm 💾 Lưu.';
     if(/^th\d+$/.test(k)) switchView(k==='th3'?'view-ws5':'view-'+k);
+    else if(/^ws\d+$/.test(k)) switchView('view-'+k);
   };
   lpClearBtn.onclick=()=>{
     const k=lpSel.value; if(k==='auto') return;
-    linkOverrides[k]=''; if(/^th\d+$/.test(k)) linkOverrides['name_'+k]='';
-    applyLinks(); rebuildOptions('auto'); lpUrl.value=''; lpName.value='';
-    msg.textContent='Đã xoá link — nhớ bấm 💾 Lưu.';
+    linkOverrides[k]='';
+    delete linkOverrides['word_'+k];
+    delete linkOverrides['file_'+k];
+    delete CUSTOM_WORD_PATHS[k];
+    if(window.ADMIN_UPLOADED_FILES) delete window.ADMIN_UPLOADED_FILES[k];
+    pendingFiles.delete(k);
+    removedFiles.add(k);
+    WORD_BUFFER_CACHE.clear();
+    if(/^th\d+$/.test(k)) linkOverrides['name_'+k]='';
+    applyLinks(); rebuildOptions('auto'); lpUrl.value=''; lpName.value=''; if(lpWordFile) lpWordFile.value=''; clearStagedFile(); setLpStatus('');
+    msg.textContent='Đã xoá link & file — nhớ bấm 💾 Lưu.';
   };
 
   function serialize(){
@@ -5019,7 +5319,7 @@ else{
     VIEW_IDS.forEach(id=>{
       const c=$(id).cloneNode(true);
       c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-      c.querySelectorAll('.drive-panel,.word-viewer-wrap,.excel-viewer-wrap,#quickExcelHost,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group').forEach(d=>d.remove());
+      c.querySelectorAll('.drive-panel,.drv-embed-box,.word-viewer-wrap,.excel-viewer-wrap,#quickExcelHost,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group').forEach(d=>d.remove());
       c.querySelectorAll('a[data-orig]').forEach(a=>{ a.textContent=a.dataset.orig; a.removeAttribute('data-orig'); });
       c.querySelectorAll('.dropdown.open').forEach(d=>d.classList.remove('open'));
       c.querySelectorAll('.tabs').forEach(g=>g.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0)));
@@ -5039,7 +5339,7 @@ else{
 
   /* ===== ADMIN: sửa/xoá bất kỳ thứ gì trong chế độ sửa ===== */
   const bUndo=$('btnUndo'), trash=[];
-  const LOCK='button,.photo-ui,.drive-panel,.word-viewer-wrap,.excel-viewer-wrap,#quickExcelHost,.xl-quick-bar,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group,input,select,textarea,iframe,img,.row-del,.wcard-del,.li-del';
+  const LOCK='button,.photo-ui,.drive-panel,.drv-embed-box,.word-viewer-wrap,.excel-viewer-wrap,#quickExcelHost,.xl-quick-bar,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group,input,select,textarea,iframe,img,.row-del,.wcard-del,.li-del';
   const BLK='tr,table,h1,h2,h3,h4,li,p,pre,figure,.step,.lessons-box,.rule-box,.wcard,.card,section,.tag';
   const lock=r=>{ if(r.matches&&r.matches(LOCK)) r.setAttribute('contenteditable','false'); r.querySelectorAll&&r.querySelectorAll(LOCK).forEach(e=>e.setAttribute('contenteditable','false')); };
   const mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) lock(n); })));
@@ -5125,10 +5425,18 @@ else{
         await setDoc(doc(db,'site','img_'+pid),{data,updatedBy:auth.currentUser.email,updatedAt:serverTimestamp()});
       }
       pendingPhotos.clear();
+      let fn=0;
+      for(const [fk, fdata] of pendingFiles){
+        msg.textContent='Đang tải file bài học lên… ('+(++fn)+'/'+pendingFiles.size+')';
+        await setDoc(doc(db,'site','file_'+fk),{name:fdata.name,gz:fdata.gz,b64:fdata.b64,updatedBy:auth.currentUser.email,updatedAt:serverTimestamp()});
+      }
+      pendingFiles.clear();
       msg.textContent='Đang lưu nội dung…';
       await setDoc(ref,{json,links:JSON.stringify(linkOverrides),updatedBy:auth.currentUser.email,updatedAt:serverTimestamp()});   // 2) rồi mới lưu nội dung
       for(const pid of removedPhotos){ try{ await deleteDoc(doc(db,'site','img_'+pid)); }catch(_){} }
       removedPhotos.clear();
+      for(const fk of removedFiles){ try{ await deleteDoc(doc(db,'site','file_'+fk)); }catch(_){} }
+      removedFiles.clear();
       setEditing(false); msg.textContent='Đã lưu ✔';
     }catch(e){
       msg.textContent=e.code==='permission-denied'?'Không có quyền lưu (kiểm tra Firestore Rules).':'Lưu thất bại, thử lại sau.';
