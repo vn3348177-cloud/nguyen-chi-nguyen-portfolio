@@ -278,6 +278,7 @@
 <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <style>
   /* ===== TÍNH NĂNG 1 & 2: TRÌNH XEM TÀI LIỆU MICROSOFT WORD (.DOCX/.DOC) & PDF CHUẨN A4 + TẢI FILE RIÊNG TỪNG BÀI ===== */
   .word-viewer-wrap{border:1px solid var(--border);background:var(--card);margin-bottom:16px;border-radius:2px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
@@ -381,6 +382,56 @@
     .wv-download-bar{padding:14px 12px;}
     .wv-dl-actions,.top-dl-group{width:100%;}
     .btn-word-view,.btn-word-download,.btn-pdf-download,.btn-gdoc-ext{flex:1;justify-content:center;text-align:center;}
+  }
+
+  /* ===== TRÌNH XEM EXCEL (.xlsx / .xls / .csv / Google Sheets) ===== */
+  .xl-viewer-wrap{--xl-green:#1D6F42;border:1px solid var(--border);background:var(--card);margin:16px 0;border-radius:2px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.04);display:flex;flex-direction:column;min-width:0;}
+  .xl-viewer-wrap.xl-full{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;}
+  .xl-head{background:var(--navy);color:#EEF2F8;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--accent);}
+  .xl-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;}
+  .xl-badge{background:var(--xl-green);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;letter-spacing:.03em;border-radius:2px;white-space:nowrap;}
+  .xl-filename{font-size:13.5px;font-weight:700;color:#fff;word-break:break-word;}
+  .xl-sub{font-size:11.5px;color:#B8C3D6;white-space:nowrap;}
+  .xl-ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .xl-btn{font-family:inherit;font-size:12px;font-weight:700;padding:5px 10px;border:1px solid rgba(255,255,255,0.24);background:rgba(255,255,255,0.08);color:#EAF0F8;cursor:pointer;border-radius:2px;white-space:nowrap;}
+  .xl-btn:hover{background:rgba(255,255,255,0.18);border-color:#fff;}
+  .xl-btn.xl-btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .xl-zoom-ind{font-size:12px;font-weight:700;color:#fff;min-width:44px;text-align:center;}
+  .xl-fx{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--bg);border-bottom:1px solid var(--border);font-size:12.5px;min-height:32px;}
+  .xl-addr{font-weight:800;color:var(--accent);min-width:44px;}
+  .xl-fxv{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}
+  .xl-fxv.xl-hint{color:var(--muted);}
+  .xl-scroll{max-height:560px;overflow:auto;position:relative;background:var(--card);overscroll-behavior:contain;}
+  .xl-viewer-wrap.xl-full .xl-scroll{flex:1;max-height:none;}
+  .drive-panel .xl-viewer-wrap{margin:0;border:0;box-shadow:none;}
+  .drive-panel .xl-scroll{max-height:480px;}
+  .drive-panel.dv-full .xl-scroll{max-height:calc(100vh - 150px);}
+  table.xl-grid{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;color:var(--text);background:var(--card);}
+  .xl-grid th,.xl-grid td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:3px 7px;height:26px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:400;}
+  .xl-grid th{background:var(--bg);color:var(--muted);font-size:11.5px;font-weight:700;text-align:center;position:sticky;z-index:2;user-select:none;}
+  .xl-grid thead th{top:0;}
+  .xl-grid th.xl-rh{left:0;z-index:1;width:52px;min-width:52px;}
+  .xl-grid thead th.xl-corner{left:0;z-index:3;}
+  .xl-grid td.xl-num{text-align:right;font-variant-numeric:tabular-nums;}
+  .xl-grid td a{color:var(--accent);text-decoration:underline;}
+  .xl-grid td[data-a]{cursor:cell;}
+  .xl-grid td.xl-sel{outline:2px solid var(--accent);outline-offset:-2px;background:rgba(217,100,44,0.10);}
+  .xl-more{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg);font-size:12.5px;color:var(--muted);}
+  .xl-more button,.xl-msg button{font:inherit;font-weight:600;padding:5px 11px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;}
+  .xl-more button:hover,.xl-msg button:hover{border-color:var(--accent);color:var(--accent);}
+  .xl-tabs{display:flex;gap:2px;overflow-x:auto;padding:6px 8px 0;background:var(--bg);border-top:1px solid var(--border);}
+  .xl-tab{font:inherit;font-size:12.5px;font-weight:600;padding:6px 14px;border:1px solid var(--border);border-bottom:0;background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap;border-top:3px solid transparent;}
+  .xl-tab:hover{color:var(--accent);}
+  .xl-tab.active{color:var(--text);border-top-color:var(--xl-green);font-weight:800;}
+  .xl-msg{padding:28px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;}
+  .xl-msg.xl-err{color:#78281F;background:#FDEDEC;border-top:1px solid #F5B7B1;}
+  @media (prefers-color-scheme:dark){ .xl-msg.xl-err{color:#F5B7B1;background:#2B1614;border-color:#5C2A25;} }
+  :root[data-theme="dark"] .xl-msg.xl-err{color:#F5B7B1;background:#2B1614;border-color:#5C2A25;}
+  .xl-msg.xl-err .xl-err-actions{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .xl-pick-bar{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;}
+  @media (max-width:640px){
+    .xl-head{padding:9px 12px;}
+    .xl-scroll{max-height:460px;}
   }
 </style>
 
@@ -1234,6 +1285,7 @@
     else if(a==='open'){
       const f=st.files[+el.dataset.i];
       if(f.mimeType===DV_FOLDER){ st.path.push({id:f.id,name:f.name}); return dvLoad(panel); }
+      if(dvIsSheet(f)) return dvOpenSheet(panel, f);
       const u=dvPreview(f), eu=dvEdit(f), editing=!!eu && document.body.classList.contains('edit-mode');
       st.cur={u:u,eu:eu};
       dvRender(panel,'<div class="dv-prev"><button type="button" data-drive="back">← Quay lại danh sách</button><strong>'+dvEsc(f.name)+'</strong>'+
@@ -2844,6 +2896,7 @@
       else if(act === 'download-pdf') window.downloadLessonPdfFile(wsKey, dlAct);
       else if(act === 'view-word') window.scrollToWordViewer(wsKey);
       else if(act === 'open-empty') window.openLocalWordInEmptySlot(wsKey);
+      else if(act === 'open-excel-empty') window.openLocalExcelInEmptySlot(wsKey);
       return;
     }
 
@@ -2886,15 +2939,18 @@
         window.downloadLessonWordFile(wsKey, wvBtn);
       } else if(act === 'dl-converted-pdf' || act === 'toolbar-dl-pdf'){
         window.downloadLessonPdfFile(wsKey, wvBtn);
+      } else if(act === 'open-excel'){
+        window.xlOpenBelowViewer(wrap);
       } else if(act === 'open-local'){
         const inp = document.createElement('input');
         inp.type = 'file';
-        inp.accept = '.docx,.doc,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+        inp.accept = '.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.csv,.tsv,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
         inp.onchange = async () => {
           const f = inp.files && inp.files[0];
           if(!f) return;
           const buf = await f.arrayBuffer();
           const u8 = new Uint8Array(buf);
+          if(xlIsExcelFile(u8, f.name)){ xlOpenBelowViewerBytes(wrap, u8, f.name); return; }
           const sig = inspectDocSignature(u8);
           wrap._customLoaded = { ok: true, bytes: u8, sig, fileName: f.name };
           await renderWordBufferIntoViewer(wrap, u8, f.name, sig, wrap.dataset.gdocId || '', false);
@@ -2945,6 +3001,12 @@
     body.innerHTML = '';
     injectDirectDownloadButtonsOnCardsAndHeaders();
 
+    const sheetM = link.match(/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/);
+    if(sheetM || /\.(xlsx|xlsm|xls|csv)(\?|#|$)/i.test(link)){
+      window.xlRenderReportLink(body, link, wsKey, sheetM ? sheetM[1] : '');
+      return;
+    }
+
     loadLessonWordBinary(wsKey).then(loaded => {
       const hasWordFile = !!(loaded && loaded.ok && loaded.bytes && loaded.bytes.byteLength > 0);
 
@@ -2985,6 +3047,7 @@
             '<div class="wv-extra-group">' +
               '<button type="button" class="wv-btn wv-btn-accent" data-wv="toolbar-dl-docx" title="Tải trực tiếp file Word (.docx) của bài này">' + dvEsc(cfg.btnText) + '</button>' +
               '<button type="button" class="wv-btn" data-wv="open-local" title="Mở hoặc chuyển đổi file .doc / .docx từ máy tính">🔄 Mở / Chuyển đổi .DOC/.DOCX…</button>' +
+              '<button type="button" class="wv-btn" data-wv="open-excel" title="Mở và đọc file Excel (.xlsx / .xls / .csv) từ máy tính">📊 Mở Excel…</button>' +
               '<button type="button" class="wv-btn" data-wv="fullscreen" title="Xem toàn màn hình">⛶ Toàn màn hình</button>' +
             '</div>' +
           '</div>' +
@@ -3012,7 +3075,7 @@
           '<strong>📄 Báo cáo Word cho ' + dvEsc(cfg.shortLabel) + ' đang được cập nhật</strong>' +
           'Hiện tại chưa có tệp <code>' + dvEsc(cfg.filePath) + '</code> trong thư mục <code>files/</code>.<br>' +
           'Bạn có thể bấm nút bên dưới để mở hoặc chuyển đổi tệp <code>.doc</code> / <code>.docx</code> từ máy tính:' +
-          '<div style="margin-top:12px;"><button type="button" class="btn-word-view" data-wv-action="open-empty" data-ws="'+wsKey+'">📂 Mở / Chuyển đổi tệp Word (.doc / .docx) từ máy</button></div>';
+          '<div style="margin-top:12px;"><button type="button" class="btn-word-view" data-wv-action="open-empty" data-ws="'+wsKey+'">📂 Mở / Chuyển đổi tệp Word (.doc / .docx) từ máy</button> <button type="button" class="btn-word-view" data-wv-action="open-excel-empty" data-ws="'+wsKey+'">📊 Mở tệp Excel (.xlsx / .xls / .csv)</button></div>';
         body.appendChild(emptyBox);
       }
 
@@ -3064,12 +3127,18 @@
   window.openLocalWordInEmptySlot = function(wsKey){
     const inp = document.createElement('input');
     inp.type = 'file';
-    inp.accept = '.docx,.doc';
+    inp.accept = '.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.csv,.tsv';
     inp.onchange = async () => {
       const f = inp.files && inp.files[0];
       if(!f) return;
       const buf = await f.arrayBuffer();
       let u8 = new Uint8Array(buf);
+      if(xlIsExcelFile(u8, f.name)){
+        const sl = document.querySelector('.report-slot[data-ws="'+wsKey+'"]');
+        const bd = sl && sl.querySelector('.report-slot-body');
+        if(bd) xlMountIntoSlot(bd, u8, f.name, wsKey);
+        return;
+      }
       let sig = inspectDocSignature(u8);
       let fName = f.name;
       if(sig === 'doc'){
@@ -3266,6 +3335,506 @@
       li.innerHTML = '<span class="txt" contenteditable="true" data-ce>Nội dung mới…</span><button class="li-del">×</button>';
       list.appendChild(li); li.querySelector('.txt').focus();
     }
+  });
+
+  /* ===================================================================
+     TRÌNH XEM EXCEL (.xlsx .xlsm .xlsb .xls .ods .csv .tsv + Google Sheets)
+     - Đọc bằng SheetJS, hiển thị dạng bảng có số dòng / tên cột, nhiều trang tính,
+       hợp nhất ô, link, zoom, toàn màn hình, tải file gốc.
+     - Mọi bước đều bắt lỗi: nếu không đọc được sẽ báo rõ lý do và vẫn cho tải file,
+       với Google Drive còn tự chuyển sang bản xem của Google.
+     - Chỉ dùng khai báo function (không dùng const cấp cao nhất) để chạy an toàn khi trang đang nạp.
+     =================================================================== */
+  var XL_MAX_BYTES = 40 * 1024 * 1024;   // quá 40 MB trình duyệt dễ treo -> báo thay vì cố đọc
+  var XL_COLS_CAP = 120;                 // tối đa số cột hiển thị
+  var XL_ROWS_CHUNK = 300;               // số dòng hiển thị mỗi lần
+  var XL_ROWS_CAP = 20000;               // tối đa số dòng hiển thị
+var XL_CELLS_CAP = 400000;            // tối đa số ô hiển thị cho một trang tính
+  var XL_DEFAULT_COL = 96;
+
+  function xlEnsureLib(){
+    if(window.XLSX) return Promise.resolve(window.XLSX);
+    if(window._xlLibPromise) return window._xlLibPromise;
+    window._xlLibPromise = new Promise(function(resolve, reject){
+      var t0 = Date.now(), injected = false;
+      var urls = [
+        'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+      ];
+      function loadFrom(i){
+        if(i >= urls.length){ window._xlLibPromise = null; reject(new Error('Không tải được thư viện đọc Excel (kiểm tra kết nối mạng).')); return; }
+        var s = document.createElement('script');
+        s.src = urls[i];
+        s.onload = function(){ window.XLSX ? resolve(window.XLSX) : loadFrom(i + 1); };
+        s.onerror = function(){ loadFrom(i + 1); };
+        document.head.appendChild(s);
+      }
+      (function wait(){
+        if(window.XLSX) return resolve(window.XLSX);
+        if(!injected && Date.now() - t0 > 3500){ injected = true; loadFrom(0); return; }
+        if(!injected) setTimeout(wait, 150);
+      })();
+    });
+    return window._xlLibPromise;
+  }
+
+  function xlFindBytes(u8, str, from){
+    var n = str.length, end = u8.length - n;
+    for(var i = from || 0; i <= end; i++){
+      if(u8[i] !== str.charCodeAt(0)) continue;
+      var ok = true;
+      for(var j = 1; j < n; j++){ if(u8[i + j] !== str.charCodeAt(j)){ ok = false; break; } }
+      if(ok) return i;
+    }
+    return -1;
+  }
+  function xlFindUtf16(u8, str){
+    var n = str.length, end = u8.length - n * 2;
+    for(var i = 0; i <= end; i++){
+      if(u8[i] !== str.charCodeAt(0) || u8[i + 1] !== 0) continue;
+      var ok = true;
+      for(var j = 1; j < n; j++){ if(u8[i + j * 2] !== str.charCodeAt(j) || u8[i + j * 2 + 1] !== 0){ ok = false; break; } }
+      if(ok) return i;
+    }
+    return -1;
+  }
+  // Nhận diện tệp Excel theo đuôi tên, hoặc theo nội dung (ZIP có xl/workbook, OLE2 có luồng Workbook)
+  function xlIsExcelFile(u8, name){
+    if(/\.(xlsx|xlsm|xlsb|xls|ods|csv|tsv)$/i.test(name || '')) return true;
+    if(!u8 || u8.byteLength < 8) return false;
+    if(u8[0] === 0x50 && u8[1] === 0x4B){
+      var tail = u8.subarray(Math.max(0, u8.length - 400000));
+      return xlFindBytes(tail, 'xl/workbook', 0) >= 0 || xlFindBytes(u8.subarray(0, 8192), 'xl/', 0) >= 0;
+    }
+    if(u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0){
+      return xlFindUtf16(u8, 'Workbook') >= 0 || xlFindUtf16(u8, 'Book') >= 0 && xlFindUtf16(u8, 'WordDocument') < 0;
+    }
+    return false;
+  }
+  function xlKindLabel(name){
+    var m = /\.([a-z0-9]+)$/i.exec(name || '');
+    return m ? m[1].toUpperCase() : 'XLSX';
+  }
+  function xlDecodeText(u8){
+    var s;
+    try { s = new TextDecoder('utf-8', { fatal: true }).decode(u8); }
+    catch(_){
+      try { s = new TextDecoder('windows-1258').decode(u8); }
+      catch(__){ s = new TextDecoder('windows-1252').decode(u8); }
+    }
+    return s.charCodeAt(0) === 0xFEFF ? s.slice(1) : s;
+  }
+  function xlParse(u8, name){
+    var X = window.XLSX;
+    if(/\.(csv|tsv|txt)$/i.test(name || '')){
+      // CSV: giải mã UTF-8 (có dấu tiếng Việt), giữ nguyên chuỗi gốc (không mất số 0 đầu như 0905…)
+      return X.read(xlDecodeText(u8), { type: 'string', raw: true });
+    }
+    return X.read(u8, { type: 'array', cellDates: true, cellNF: true, cellText: true });
+  }
+
+  function xlCellText(c){
+    if(!c) return '';
+    if(c.w != null) return String(c.w);
+    if(c.v == null) return '';
+    if(c.v instanceof Date) return isNaN(c.v) ? '' : c.v.toLocaleDateString('vi-VN');
+    return String(c.v);
+  }
+
+  // Vùng dữ liệu thật sự dùng (bỏ qua vùng định dạng trống kiểu A1:XFD1048576)
+  function xlUsedRange(ws){
+    var X = window.XLSX, minR = 1e9, minC = 1e9, maxR = -1, maxC = -1;
+    for(var k in ws){
+      if(k.charCodeAt(0) === 33) continue;      // bỏ các khóa '!ref', '!merges'…
+      var a = X.utils.decode_cell(k);
+      if(a.r < minR) minR = a.r; if(a.c < minC) minC = a.c;
+      if(a.r > maxR) maxR = a.r; if(a.c > maxC) maxC = a.c;
+    }
+    return maxR < 0 ? null : { minR: minR, minC: minC, maxR: maxR, maxC: maxC };
+  }
+
+  function xlSheetInfo(wb, idx){
+    var X = window.XLSX;
+    var ws = wb.Sheets[wb.SheetNames[idx]];
+    if(!ws) return null;
+    var used = xlUsedRange(ws);
+    if(!used) return { empty: true, ws: ws };
+    var r0 = used.minR > 100 ? used.minR : 0;
+    var c0 = used.minC > 40 ? used.minC : 0;
+    var c1 = Math.min(used.maxC + 1, c0 + XL_COLS_CAP);
+    var rowCap = Math.max(100, Math.min(XL_ROWS_CAP, Math.floor(XL_CELLS_CAP / Math.max(1, c1 - c0))));   // giới hạn tổng số ô để không treo máy
+    var rEnd = Math.min(used.maxR + 1, r0 + rowCap);
+    var cols = ws['!cols'] || [], widths = [], total = 0;
+    for(var c = c0; c < c1; c++){
+      var d = cols[c] || {}, w = d.wpx || (d.wch ? d.wch * 7 + 10 : 0) || (d.width ? d.width * 7 + 5 : 0) || XL_DEFAULT_COL;
+      w = Math.max(48, Math.min(420, Math.round(w)));
+      widths.push(w); total += w;
+    }
+    var span = {}, skip = {}, merges = ws['!merges'] || [], usable = [];
+    merges.forEach(function(m){
+      if(m.s.r < r0 || m.s.c < c0 || m.s.c >= c1 || m.s.r >= rEnd) return;
+      var rs = Math.min(m.e.r, rEnd - 1) - m.s.r + 1, cs = Math.min(m.e.c, c1 - 1) - m.s.c + 1;
+      if(rs < 1 || cs < 1 || (rs === 1 && cs === 1)) return;
+      span[m.s.r + ',' + m.s.c] = { rs: rs, cs: cs };
+      usable.push({ s: m.s, e: { r: m.s.r + rs - 1, c: m.s.c + cs - 1 } });
+      for(var r = m.s.r; r < m.s.r + rs; r++) for(var cc = m.s.c; cc < m.s.c + cs; cc++){
+        if(r !== m.s.r || cc !== m.s.c) skip[r + ',' + cc] = 1;
+      }
+    });
+    return { ws: ws, r0: r0, c0: c0, c1: c1, rEnd: rEnd, usedMaxR: used.maxR, widths: widths, total: total, span: span, skip: skip, merges: usable, shown: r0, truncatedCols: used.maxC + 1 > c1, truncatedRows: used.maxR + 1 > rEnd };
+  }
+
+  function xlRowHtml(info, r){
+    var X = window.XLSX, ws = info.ws, h = '<tr><th class="xl-rh">' + (r + 1) + '</th>';
+    for(var c = info.c0; c < info.c1; c++){
+      var key = r + ',' + c;
+      if(info.skip[key]) continue;
+      var mg = info.span[key], attrs = '';
+      if(mg){ if(mg.rs > 1) attrs += ' rowspan="' + mg.rs + '"'; if(mg.cs > 1) attrs += ' colspan="' + mg.cs + '"'; }
+      var addr = X.utils.encode_cell({ r: r, c: c }), cell = ws[addr];
+      if(!cell || (cell.v == null && cell.w == null)){ h += '<td' + attrs + '></td>'; continue; }
+      var txt = xlCellText(cell), inner = dvEsc(txt);
+      if(cell.l && cell.l.Target && /^(https?:|mailto:)/i.test(cell.l.Target)){
+        inner = '<a href="' + dvEsc(cell.l.Target) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+      }
+      h += '<td' + attrs + (cell.t === 'n' ? ' class="xl-num"' : '') + ' data-a="' + addr + '"' + (txt.length > 10 ? ' title="' + dvEsc(txt) + '"' : '') + '>' + inner + '</td>';
+    }
+    return h + '</tr>';
+  }
+
+  // Lấy mốc kết thúc của lô dòng, không cắt ngang ô hợp nhất
+  function xlChunkEnd(info, from, want){
+    var end = Math.min(want, info.rEnd), changed = true;
+    while(changed){
+      changed = false;
+      info.merges.forEach(function(m){
+        if(m.s.r < end && m.e.r >= end){ end = Math.min(m.e.r + 1, info.rEnd); changed = true; }
+      });
+    }
+    return end;
+  }
+
+  function xlRenderMoreBar(root){
+    var st = root._xl, info = st.info, bar = root.querySelector('.xl-more');
+    if(!bar) return;
+    var remain = info.rEnd - info.shown;
+    var notes = [];
+    if(info.truncatedCols) notes.push('chỉ hiển thị ' + XL_COLS_CAP + ' cột đầu');
+    if(info.truncatedRows && remain <= 0) notes.push('chỉ hiển thị ' + (info.rEnd - info.r0).toLocaleString('vi-VN') + ' dòng đầu — hãy tải file để xem đầy đủ');
+    if(remain > 0){
+      bar.hidden = false;
+      bar.innerHTML = '<span>Đang hiển thị ' + (info.shown - info.r0).toLocaleString('vi-VN') + ' / ' + (info.rEnd - info.r0).toLocaleString('vi-VN') + ' dòng</span>' +
+        '<button type="button" data-xl-act="more">Hiện thêm ' + Math.min(XL_ROWS_CHUNK, remain) + ' dòng</button>' +
+        '<button type="button" data-xl-act="all">Hiện tất cả</button>' + (notes.length ? '<span>· ' + notes.join(' · ') + '</span>' : '');
+    } else if(notes.length){
+      bar.hidden = false; bar.innerHTML = '<span>' + dvEsc(notes.join(' · ')) + '</span>';
+    } else { bar.hidden = true; bar.innerHTML = ''; }
+  }
+
+  function xlAppendRows(root, count){
+    var st = root._xl, info = st.info, tb = root.querySelector('.xl-grid tbody');
+    if(!tb || !info || info.empty) return;
+    var end = xlChunkEnd(info, info.shown, count >= 1e9 ? info.rEnd : info.shown + count), html = '';
+    for(var r = info.shown; r < end; r++) html += xlRowHtml(info, r);
+    tb.insertAdjacentHTML('beforeend', html);
+    info.shown = end;
+    xlRenderMoreBar(root);
+  }
+
+  function xlShowSheet(root, idx){
+    var st = root._xl, X = window.XLSX, scroll = root.querySelector('.xl-scroll');
+    st.sheetIdx = idx;
+    root.querySelectorAll('.xl-tab').forEach(function(b){ b.classList.toggle('active', +b.dataset.i === idx); });
+    var fxA = root.querySelector('.xl-addr'), fxV = root.querySelector('.xl-fxv');
+    if(fxA) fxA.textContent = '—';
+    if(fxV){ fxV.textContent = 'Bấm vào một ô để xem giá trị / công thức'; fxV.classList.add('xl-hint'); }
+    var info = st.info = xlSheetInfo(st.wb, idx);
+    if(!info || info.empty){
+      scroll.innerHTML = '<div class="xl-msg">Trang tính này đang trống.</div>';
+      xlRenderMoreBar(root); return;
+    }
+    var head = '<tr><th class="xl-corner xl-rh"></th>', cg = '<col style="width:52px">';
+    for(var c = info.c0; c < info.c1; c++){ head += '<th>' + X.utils.encode_col(c) + '</th>'; cg += '<col style="width:' + info.widths[c - info.c0] + 'px">'; }
+    head += '</tr>';
+    scroll.innerHTML = '<table class="xl-grid" style="width:' + (info.total + 52) + 'px"><colgroup>' + cg + '</colgroup><thead>' + head + '</thead><tbody></tbody></table>';
+    scroll.scrollTop = 0; scroll.scrollLeft = 0;
+    xlApplyZoom(root);
+    xlAppendRows(root, XL_ROWS_CHUNK);
+  }
+
+  function xlApplyZoom(root){
+    var g = root.querySelector('.xl-grid'), z = root._xl.zoom || 1;
+    if(g) g.style.zoom = z;
+    var ind = root.querySelector('.xl-zoom-ind'); if(ind) ind.textContent = Math.round(z * 100) + '%';
+  }
+
+  function xlDownloadBytes(root){
+    var st = root._xl; if(!st || !st.bytes) return;
+    var ext = (/\.([a-z0-9]+)$/i.exec(st.name || '') || [])[1] || 'xlsx';
+    var mime = /^csv$/i.test(ext) ? 'text/csv;charset=utf-8' : /^xls$/i.test(ext) ? 'application/vnd.ms-excel' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    var url = URL.createObjectURL(new Blob([st.bytes], { type: mime }));
+    var a = document.createElement('a');
+    a.href = url; a.download = st.name || 'bang-tinh.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function xlNetMsg(err){
+    var m = (err && err.message) || '';
+    if(!m || /failed to fetch|networkerror|load failed/i.test(m)) return 'Không kết nối được tới tệp (sai đường dẫn, bị chặn truy cập hoặc mất mạng).';
+    return m;
+  }
+  function xlShowError(host, msg, bytes, name, extraHtml){
+    host.classList.add('xl-viewer-wrap');
+    host._xl = host._xl || {};
+    if(bytes){ host._xl.bytes = bytes; host._xl.name = name; }
+    host.innerHTML = '<div class="xl-msg xl-err"><strong>⚠️ Không hiển thị được bảng tính</strong><br>' + dvEsc(msg) +
+      '<div class="xl-err-actions">' + (bytes ? '<button type="button" data-xl-act="download">⬇ Tải file về máy</button>' : '') + (extraHtml || '') + '</div></div>';
+  }
+
+  // Dựng trình xem trong "host" từ mảng byte của tệp. Không bao giờ ném lỗi ra ngoài.
+  async function xlMount(host, u8, fileName, opts){
+    opts = opts || {};
+    host.classList.add('xl-viewer-wrap');
+    host.classList.remove('xl-full');
+    host._xl = { bytes: u8, name: fileName || 'bang-tinh.xlsx', zoom: 1, opts: opts };
+    host.innerHTML = '<div class="xl-msg">⏳ Đang đọc tệp Excel…</div>';
+    try{
+      if(!u8 || !u8.byteLength) throw new Error('Tệp rỗng.');
+      if(u8.byteLength > XL_MAX_BYTES) throw new Error('Tệp quá lớn (' + Math.round(u8.byteLength / 1048576) + ' MB) để xem trực tiếp trên trang. Hãy tải về máy để mở.');
+      await xlEnsureLib();
+      await new Promise(function(r){ setTimeout(r, 20); });          // cho trình duyệt kịp vẽ dòng "Đang đọc…"
+      var wb;
+      try{ wb = xlParse(u8, fileName); }
+      catch(pe){
+        var m = String((pe && pe.message) || pe);
+        throw new Error(/password|encrypt|protected/i.test(m)
+          ? 'Tệp Excel đang đặt mật khẩu nên không thể xem trực tiếp.'
+          : 'Tệp bị hỏng hoặc không phải bảng tính hợp lệ (' + m.slice(0, 120) + ').');
+      }
+      if(!wb || !wb.SheetNames || !wb.SheetNames.length) throw new Error('Tệp không có trang tính nào.');
+      var st = host._xl; st.wb = wb;
+      var vis = [];
+      wb.SheetNames.forEach(function(n, i){
+        var h = wb.Workbook && wb.Workbook.Sheets && wb.Workbook.Sheets[i] && wb.Workbook.Sheets[i].Hidden;
+        if(!h) vis.push(i);
+      });
+      if(!vis.length) wb.SheetNames.forEach(function(n, i){ vis.push(i); });
+      var kb = Math.max(1, Math.round(u8.byteLength / 1024));
+      host.innerHTML =
+        '<div class="xl-head"><div class="xl-meta"><span class="xl-badge">EXCEL · ' + dvEsc(xlKindLabel(fileName)) + '</span>' +
+          '<span class="xl-filename">' + dvEsc(fileName) + '</span>' +
+          '<span class="xl-sub">' + vis.length + ' trang tính · ' + kb.toLocaleString('vi-VN') + ' KB</span></div>' +
+        '<div class="xl-ctrls">' +
+          '<button type="button" class="xl-btn" data-xl-act="zoom-out" title="Thu nhỏ">➖</button><span class="xl-zoom-ind">100%</span><button type="button" class="xl-btn" data-xl-act="zoom-in" title="Phóng to">➕</button>' +
+          '<button type="button" class="xl-btn xl-btn-accent" data-xl-act="download" title="Tải file gốc">⬇ Tải file</button>' +
+          (opts.noFull ? '' : '<button type="button" class="xl-btn" data-xl-act="fullscreen">⛶ Toàn màn hình</button>') +
+        '</div></div>' +
+        '<div class="xl-fx"><span class="xl-addr">—</span><span class="xl-fxv xl-hint"></span></div>' +
+        '<div class="xl-scroll"></div><div class="xl-more" hidden></div>' +
+        (vis.length > 1 ? '<div class="xl-tabs">' + vis.map(function(i){ return '<button type="button" class="xl-tab" data-xl-act="sheet" data-i="' + i + '">' + dvEsc(wb.SheetNames[i]) + '</button>'; }).join('') + '</div>' : '');
+      xlShowSheet(host, vis[0]);
+    }catch(err){
+      xlShowError(host, (err && err.message) ? err.message : 'Lỗi không xác định.', u8 && u8.byteLength ? u8 : null, fileName, opts.errExtra);
+    }
+  }
+
+  // Tải tệp Excel từ Google Drive (xlsx/xls/csv hoặc Google Sheets gốc) rồi hiển thị
+  function xlDriveRequest(f){
+    var base = 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(f.id);
+    var isG = f.mimeType === 'application/vnd.google-apps.spreadsheet';
+    var url = isG
+      ? base + '/export?mimeType=' + encodeURIComponent('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') + '&key=' + DRIVE_API_KEY
+      : base + '?alt=media&supportsAllDrives=true&key=' + DRIVE_API_KEY;
+    var name = f.name || 'bang-tinh';
+    if(isG && !/\.xlsx$/i.test(name)) name += '.xlsx';
+    else if(!/\.[a-z0-9]{2,4}$/i.test(name)) name += (f.mimeType === 'text/csv' ? '.csv' : '.xlsx');
+    return { url: url, name: name };
+  }
+  async function xlMountFromDrive(host, f, opts){
+    host.classList.add('xl-viewer-wrap');
+    host.innerHTML = '<div class="xl-msg">⏳ Đang tải bảng tính từ Google Drive…</div>';
+    var req = xlDriveRequest(f);
+    try{
+      var r = await fetch(req.url);
+      if(!r.ok){
+        var msg = 'Lỗi ' + r.status;
+        try{ var j = await r.json(); if(j && j.error && j.error.message) msg = j.error.message; }catch(_){}
+        throw new Error('Google Drive không cho tải tệp này (' + msg + '). Hãy kiểm tra tệp đã để chế độ "Bất kỳ ai có đường liên kết".');
+      }
+      var u8 = new Uint8Array(await r.arrayBuffer());
+      if(u8.length && u8[0] === 0x3C) throw new Error('Google Drive trả về trang web thay vì tệp Excel.');
+      if(!host.isConnected) return;
+      return xlMount(host, u8, req.name, opts);
+    }catch(err){
+      if(!host.isConnected) return;
+      xlShowError(host, xlNetMsg(err), null, '', opts && opts.errExtra);
+    }
+  }
+  async function xlMountFromUrl(host, url, name, opts){
+    host.classList.add('xl-viewer-wrap');
+    host.innerHTML = '<div class="xl-msg">⏳ Đang tải bảng tính…</div>';
+    try{
+      var r = await fetch(url, { cache: 'no-cache' });
+      if(!r.ok) throw new Error('Không tìm thấy tệp (' + r.status + '): ' + url);
+      var u8 = new Uint8Array(await r.arrayBuffer());
+      if(u8.length && u8[0] === 0x3C) throw new Error('Máy chủ trả về trang web thay vì tệp Excel — kiểm tra lại đường dẫn: ' + url);
+      if(!host.isConnected) return;
+      return xlMount(host, u8, name || decodeURIComponent((url.split('?')[0].split('#')[0].split('/').pop()) || 'bang-tinh.xlsx'), opts);
+    }catch(err){
+      if(!host.isConnected) return;
+      xlShowError(host, xlNetMsg(err), null, '', opts && opts.errExtra);
+    }
+  }
+
+  // Chọn tệp Excel từ máy tính
+  function xlPickLocal(onFile){
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = '.xlsx,.xlsm,.xlsb,.xls,.ods,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv';
+    inp.onchange = async function(){
+      var f = inp.files && inp.files[0];
+      if(!f) return;
+      try{ onFile(new Uint8Array(await f.arrayBuffer()), f.name); }
+      catch(err){ showWvToast('⚠️ Không đọc được tệp: ' + ((err && err.message) || f.name), true); }
+    };
+    inp.click();
+  }
+  // Nút "Mở Excel" trên thanh công cụ của trình xem Word: đặt bảng tính ngay bên dưới
+  window.xlOpenBelowViewer = function(wrap){
+    xlPickLocal(function(u8, name){ xlOpenBelowViewerBytes(wrap, u8, name); });
+  };
+  function xlOpenBelowViewerBytes(wrap, u8, name){
+    var host = wrap._xlHost;
+    if(!host || !host.isConnected){
+      host = document.createElement('div');
+      wrap._xlHost = host;
+      wrap.insertAdjacentElement('afterend', host);
+    }
+    xlMount(host, u8, name);
+    host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showWvToast('📊 Đã mở tệp Excel: ' + name);
+  }
+  // Khi ô báo cáo đang trống: mở thẳng tệp Excel vào ô đó
+  window.openLocalExcelInEmptySlot = function(wsKey){
+    xlPickLocal(function(u8, name){
+      var slot = document.querySelector('.report-slot[data-ws="' + wsKey + '"]');
+      var body = slot && slot.querySelector('.report-slot-body');
+      if(!body) return;
+      xlMountIntoSlot(body, u8, name, wsKey);
+    });
+  };
+  function xlMountIntoSlot(body, u8, name, wsKey){
+    body.innerHTML = '';
+    var host = document.createElement('div');
+    body.appendChild(host);
+    xlMount(host, u8, name);
+    var bar = document.createElement('div');
+    bar.className = 'wv-download-bar';
+    bar.innerHTML = '<div class="wv-dl-info"><h4 class="wv-dl-title">📊 Bảng tính Excel đang xem</h4><p class="wv-dl-sub">Tệp mở từ máy tính của bạn, chỉ hiển thị trên trình duyệt này.</p></div>' +
+      '<div class="wv-dl-actions"><button type="button" class="btn-word-view" data-wv-action="open-excel-empty" data-ws="' + dvEsc(wsKey) + '">📂 Mở tệp Excel khác</button></div>';
+    body.appendChild(bar);
+  }
+
+  // Báo cáo là link Google Sheets hoặc link trực tiếp tới .xlsx/.xls/.csv
+  window.xlRenderReportLink = function(body, link, wsKey, sheetId){
+    var host = document.createElement('div');
+    body.appendChild(host);
+    var gLink = sheetId ? 'https://docs.google.com/spreadsheets/d/' + sheetId + '/edit' : link;
+    var errExtra = '<a class="btn-gdoc-ext" href="' + dvEsc(gLink) + '" target="_blank" rel="noopener">🔗 Mở bản gốc ↗</a>' +
+      '<button type="button" class="btn-word-view" data-wv-action="open-excel-empty" data-ws="' + dvEsc(wsKey) + '">📂 Mở tệp Excel từ máy</button>';
+    if(sheetId) xlMountFromDrive(host, { id: sheetId, name: 'Bang-tinh', mimeType: 'application/vnd.google-apps.spreadsheet' }, { errExtra: errExtra });
+    else xlMountFromUrl(host, resolveRelativePath(link), '', { errExtra: errExtra });
+    var bar = document.createElement('div');
+    bar.className = 'wv-download-bar';
+    bar.innerHTML = '<div class="wv-dl-info"><h4 class="wv-dl-title">📊 Báo cáo dạng bảng tính Excel</h4><p class="wv-dl-sub">Bảng tính được đọc trực tiếp ngay trong trang, không cần đăng nhập.</p></div>' +
+      '<div class="wv-dl-actions"><a class="btn-gdoc-ext" href="' + dvEsc(gLink) + '" target="_blank" rel="noopener">' + (sheetId ? '🔗 Mở trong Google Sheets ↗' : '🔗 Mở tệp ↗') + '</a>' +
+      '<button type="button" class="btn-word-view" data-wv-action="open-excel-empty" data-ws="' + dvEsc(wsKey) + '">📂 Mở tệp Excel từ máy</button></div>';
+    body.appendChild(bar);
+  };
+
+  // ----- Tích hợp vào duyệt Google Drive: bấm file Excel/CSV/Google Sheets sẽ đọc thẳng thành bảng -----
+  function dvIsSheet(f){
+    var m = f.mimeType || '';
+    return m === 'application/vnd.google-apps.spreadsheet' ||
+      /spreadsheetml|ms-excel|opendocument\.spreadsheet|^text\/csv$|^text\/tab-separated/.test(m) ||
+      /\.(xlsx|xlsm|xlsb|xls|ods|csv|tsv)$/i.test(f.name || '');
+  }
+  function dvOpenSheet(panel, f){
+    var st = driveState.get(panel), u = dvPreview(f), eu = dvEdit(f), editing = !!eu && document.body.classList.contains('edit-mode');
+    st.cur = { u: u, eu: eu, sheet: f };
+    dvRender(panel,
+      '<div class="dv-prev"><button type="button" data-drive="back">← Quay lại danh sách</button><strong>' + dvEsc(f.name) + '</strong>' +
+      (u ? '<button type="button" class="dv-gview" data-xl-act="gview">🔁 Xem bằng Google</button>' : '') +
+      (eu ? '<button type="button" class="dv-editbtn" data-xl-act="gedit">✏️ Sửa trực tiếp</button>' : '') +
+      '<button type="button" class="dv-fullbtn" data-drive="full">⛶ Xem toàn diện</button>' +
+      '<button type="button" class="dv-exit" data-drive="exitfull">✕ Thoát</button></div><div class="xl-drive-host"></div>');
+    var host = panel.querySelector('.xl-drive-host');
+    if(editing && eu){ xlDriveIframe(host, eu, f.name); return; }
+    var fallback = u ? '<button type="button" data-xl-act="gview">🔁 Xem bằng Google</button>' : '<a class="btn-gdoc-ext" href="https://drive.google.com/uc?export=download&id=' + dvEsc(f.id) + '" target="_blank" rel="noopener">⬇ Tải xuống</a>';
+    xlMountFromDrive(host, f, { noFull: true, errExtra: fallback });
+  }
+  function xlDriveIframe(host, src, title){
+    host.className = 'xl-drive-host';
+    host._xl = null;
+    host.innerHTML = '<iframe class="dv-frame" src="' + dvEsc(src) + '" allow="autoplay" title="' + dvEsc(title || 'Bảng tính') + '"></iframe>';
+  }
+
+  // ----- Xử lý các nút của trình xem -----
+  document.addEventListener('click', function(e){
+    var cell = e.target.closest && e.target.closest('.xl-grid td[data-a]');
+    if(cell && !e.target.closest('a')){
+      var root = cell.closest('.xl-viewer-wrap');
+      if(root && root._xl && root._xl.info){
+        var prev = root.querySelector('td.xl-sel'); if(prev) prev.classList.remove('xl-sel');
+        cell.classList.add('xl-sel');
+        var c = root._xl.info.ws[cell.dataset.a], fx = root.querySelector('.xl-fxv');
+        root.querySelector('.xl-addr').textContent = cell.dataset.a;
+        if(fx){
+          fx.classList.remove('xl-hint');
+          fx.textContent = c && c.f ? ('=' + c.f + '   →   ' + xlCellText(c)) : xlCellText(c);
+        }
+      }
+      return;
+    }
+    var b = e.target.closest && e.target.closest('[data-xl-act]');
+    if(!b) return;
+    e.preventDefault();
+    var act = b.dataset.xlAct, host = b.closest('.xl-viewer-wrap') || (b.closest('.drive-panel') && b.closest('.drive-panel').querySelector('.xl-viewer-wrap'));
+    var panel = b.closest('.drive-panel');
+    if(act === 'gview' || act === 'gedit'){
+      var pst = panel && driveState.get(panel), cur = pst && pst.cur, dh = panel && panel.querySelector('.xl-drive-host');
+      if(!cur || !dh) return;
+      if(act === 'gview'){
+        var showingGoogle = !!dh.querySelector('.dv-frame');
+        if(showingGoogle){ xlMountFromDrive(dh, cur.sheet, { noFull: true }); b.textContent = '🔁 Xem bằng Google'; }
+        else { xlDriveIframe(dh, cur.u, cur.sheet.name); b.textContent = '📊 Xem dạng bảng'; }
+      } else if(cur.eu){ xlDriveIframe(dh, cur.eu, cur.sheet.name); }
+      return;
+    }
+    if(!host) return;
+    // nút nằm trong khung lỗi (không có _xl.wb) chỉ hỗ trợ tải file
+    var st = host._xl; if(!st) return;
+    if(act === 'download') xlDownloadBytes(host);
+    else if(!st.wb) return;
+    else if(act === 'sheet'){ xlShowSheet(host, +b.dataset.i); }
+    else if(act === 'more'){ xlAppendRows(host, XL_ROWS_CHUNK); }
+    else if(act === 'all'){ xlAppendRows(host, 1e9); }
+    else if(act === 'zoom-in'){ st.zoom = Math.min(2, Math.round(((st.zoom || 1) + 0.1) * 100) / 100); xlApplyZoom(host); }
+    else if(act === 'zoom-out'){ st.zoom = Math.max(0.5, Math.round(((st.zoom || 1) - 0.1) * 100) / 100); xlApplyZoom(host); }
+    else if(act === 'fullscreen'){
+      var on = host.classList.toggle('xl-full');
+      document.body.classList.toggle('dv-lock', on);
+      b.textContent = on ? '✕ Thoát toàn màn hình' : '⛶ Toàn màn hình';
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    var full = document.querySelector('.xl-viewer-wrap.xl-full');
+    if(!full) return;
+    full.classList.remove('xl-full');
+    document.body.classList.remove('dv-lock');
+    var fb = full.querySelector('[data-xl-act="fullscreen"]'); if(fb) fb.textContent = '⛶ Toàn màn hình';
   });
 </script>
 
@@ -3580,13 +4149,13 @@ else{
   $('lpApply').onclick=async()=>{
     const v=lpUrl.value.trim();
     const wf=lpWordFile?lpWordFile.value.trim():'';
-    const m=v.match(/drive\.google\.com\/drive\/folders\/([\w-]+)|docs\.google\.com\/document\/d\/([\w-]+)/);
-    if(!m && !wf){ msg.textContent='Hãy nhập link Google Drive/Docs hoặc đường dẫn file Word (.docx).'; return; }
+    const m=v.match(/drive\.google\.com\/drive\/folders\/([\w-]+)|docs\.google\.com\/document\/d\/([\w-]+)|docs\.google\.com\/spreadsheets\/d\/([\w-]+)|\S+\.(?:xlsx|xlsm|xls|csv)(?:[?#]\S*)?$/i);
+    if(!m && !wf){ msg.textContent='Hãy nhập link Google Drive/Docs/Sheets, link file Excel (.xlsx/.csv) hoặc đường dẫn file Word (.docx).'; return; }
     let k=lpSel.value, n;
     if(k==='auto'){ n=[4,5,6,7].find(i=>!curLink('th'+i)); if(!n){ n=8; while(curLink('th'+n)) n++; } k='th'+n; }
     let name=lpName.value.trim();
-    if(m && !name && /^th\d+$/.test(k) && !window.TINHOC_TITLES[+k.slice(2)]){
-      try{ const r=await fetch('https://www.googleapis.com/drive/v3/files/'+(m[1]||m[2])+'?supportsAllDrives=true&fields=name&key='+DRIVE_API_KEY); const j=await r.json(); if(r.ok&&j.name) name=j.name; }catch(_){}
+    if(m && (m[1]||m[2]||m[3]) && !name && /^th\d+$/.test(k) && !window.TINHOC_TITLES[+k.slice(2)]){
+      try{ const r=await fetch('https://www.googleapis.com/drive/v3/files/'+(m[1]||m[2]||m[3])+'?supportsAllDrives=true&fields=name&key='+DRIVE_API_KEY); const j=await r.json(); if(r.ok&&j.name) name=j.name; }catch(_){}
     }
     if(m) linkOverrides[k]=v;
     if(wf){ linkOverrides['word_'+k]=wf; WORD_BUFFER_CACHE.clear(); }
@@ -3608,7 +4177,7 @@ else{
     VIEW_IDS.forEach(id=>{
       const c=$(id).cloneNode(true);
       c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-      c.querySelectorAll('.drive-panel,.word-viewer-wrap,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group').forEach(d=>d.remove());
+      c.querySelectorAll('.drive-panel,.word-viewer-wrap,.xl-viewer-wrap,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group').forEach(d=>d.remove());
       c.querySelectorAll('a[data-orig]').forEach(a=>{ a.textContent=a.dataset.orig; a.removeAttribute('data-orig'); });
       c.querySelectorAll('.dropdown.open').forEach(d=>d.classList.remove('open'));
       c.querySelectorAll('.tabs').forEach(g=>g.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0)));
@@ -3628,7 +4197,7 @@ else{
 
   /* ===== ADMIN: sửa/xoá bất kỳ thứ gì trong chế độ sửa ===== */
   const bUndo=$('btnUndo'), trash=[];
-  const LOCK='button,.photo-ui,.drive-panel,.word-viewer-wrap,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group,input,select,textarea,iframe,img,.row-del,.wcard-del,.li-del';
+  const LOCK='button,.photo-ui,.drive-panel,.word-viewer-wrap,.xl-viewer-wrap,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group,input,select,textarea,iframe,img,.row-del,.wcard-del,.li-del';
   const BLK='tr,table,h1,h2,h3,h4,li,p,pre,figure,.step,.lessons-box,.rule-box,.wcard,.card,section,.tag';
   const lock=r=>{ if(r.matches&&r.matches(LOCK)) r.setAttribute('contenteditable','false'); r.querySelectorAll&&r.querySelectorAll(LOCK).forEach(e=>e.setAttribute('contenteditable','false')); };
   const mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) lock(n); })));
