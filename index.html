@@ -3289,8 +3289,9 @@
     return null;
   };
 
-  async function renderDriveResourceInto(body, parsed, wsKey){
+  async function renderDriveResourceInto(body, parsed, wsKey, seq){
     if(!parsed) return;
+    const isStale = () => (seq !== undefined && body._renderSeq !== seq);
     const { type, id, url } = parsed;
 
     // 1. Thư mục Google Drive
@@ -3323,9 +3324,11 @@
         const r = await fetch(expUrl);
         if(!r.ok) throw new Error('Drive API ' + r.status);
         const buf = await r.arrayBuffer();
+        if(isStale()) return;
         host.innerHTML = '';
         await renderExcelViewerInto(host, new Uint8Array(buf), fName, wsKey);
       } catch(_) {
+        if(isStale()) return;
         host.innerHTML =
           '<div class="drv-embed-box">' +
             '<div class="drv-embed-bar"><strong>📊 Google Sheets (Xem trực tiếp từ Drive)</strong>' +
@@ -3362,9 +3365,10 @@
         if(mr.ok) meta = await mr.json();
       } catch(_) {}
 
+      if(isStale()) return;
       if(meta && meta.mimeType === DV_FOLDER){
         host.innerHTML = '';
-        await renderDriveResourceInto(host, { type: 'folder', id, url }, wsKey);
+        await renderDriveResourceInto(host, { type: 'folder', id, url }, wsKey, seq);
         return;
       }
 
@@ -3380,6 +3384,7 @@
           const r = await fetch(dlUrl);
           if(!r.ok) throw new Error('Drive API ' + r.status);
           const buf = await r.arrayBuffer();
+          if(isStale()) return;
           host.innerHTML = '';
           await renderExcelViewerInto(host, new Uint8Array(buf), isExcelFileName(fName) ? fName : (fName + '.xlsx'), wsKey);
           return;
@@ -3388,6 +3393,7 @@
         }
       }
 
+      if(isStale()) return;
       // Khung xem trước trực tiếp từ Google Drive (PDF, Word, Excel fallback, ảnh, video...)
       host.innerHTML =
         '<div class="drv-embed-box">' +
@@ -4537,14 +4543,26 @@
     const folderId = (parsedDrive && parsedDrive.type === 'folder') ? parsedDrive.id : '';
     const hasOtherDrive = !!(parsedDrive && parsedDrive.type !== 'gdoc');
 
+    // Khóa phiên render để tránh 2 lần gọi bất đồng bộ vẽ chồng 2 khối lên nhau
+    const seq = (body._renderSeq || 0) + 1;
+    body._renderSeq = seq;
     body.innerHTML = '';
     injectDirectDownloadButtonsOnCardsAndHeaders();
 
     loadLessonWordBinary(wsKey).then(async loaded => {
+      if(body._renderSeq !== seq) return;
+      body.innerHTML = '';
+
+      const hasAdminUpload = !!(window.ADMIN_UPLOADED_FILES && window.ADMIN_UPLOADED_FILES[wsKey] && window.ADMIN_UPLOADED_FILES[wsKey].bytes);
       const hasWordFile = !!(loaded && loaded.ok && loaded.bytes && loaded.bytes.byteLength > 0);
       const isExcelFile = !!(hasWordFile && (loaded.sig === 'xlsx' || loaded.sig === 'xls' || loaded.sig === 'csv'));
 
-      if(isExcelFile){
+      // CHỈ HIỂN THỊ DUY NHẤT 1 KHỐI NỘI DUNG (không bao giờ ghép 2 khối dính liền nhau)
+      if(hasAdminUpload && isExcelFile){
+        await renderExcelViewerInto(body, loaded.bytes, loaded.fileName || cfg.downloadName || 'bang-tinh.xlsx', wsKey);
+      } else if(hasOtherDrive){
+        await renderDriveResourceInto(body, parsedDrive, wsKey, seq);
+      } else if(isExcelFile){
         await renderExcelViewerInto(body, loaded.bytes, loaded.fileName || cfg.downloadName || 'bang-tinh.xlsx', wsKey);
       } else if(hasWordFile || gdocId){
         const wrap = document.createElement('div');
@@ -4603,7 +4621,7 @@
         } else {
           switchViewerMode(wrap, 'pdf', false);
         }
-      } else if(!hasOtherDrive) {
+      } else {
         const emptyBox = document.createElement('div');
         emptyBox.className = 'wv-empty-state';
         emptyBox.innerHTML =
@@ -4614,9 +4632,7 @@
         body.appendChild(emptyBox);
       }
 
-      if(hasOtherDrive){
-        await renderDriveResourceInto(body, parsedDrive, wsKey);
-      }
+      if(body._renderSeq !== seq) return;
 
       const dlBar = document.createElement('div');
       dlBar.className = 'wv-download-bar';
@@ -5456,6 +5472,7 @@ else{
       linkOverrides[k]=v;
     }
     if(stagedFile){
+      if(!parsed) linkOverrides[k] = '';
       window.ADMIN_UPLOADED_FILES[k] = { bytes: stagedFile.bytes, name: stagedFile.name, sig: stagedFile.sig };
       pendingFiles.set(k, { name: stagedFile.name, gz: stagedFile.packed.gz, b64: stagedFile.packed.b64 });
       removedFiles.delete(k);
