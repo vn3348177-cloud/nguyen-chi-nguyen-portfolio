@@ -618,6 +618,73 @@
     .xl-search-input{width:110px;}
   }
 
+
+/* ===== TRÌNH ĐỌC POWERPOINT (.PPTX) HOÀN CHỈNH ===== */
+.pptx-viewer-wrap { margin-top: 14px; border: 1px solid #d7dce3; border-radius: 8px; overflow: hidden; background: #1e242c; box-shadow: 0 4px 18px rgba(15,23,42,.10); font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.pptx-viewer-wrap.pptx-dragover { outline: 3px dashed #D24726; outline-offset: -4px; }
+.pptx-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; background: linear-gradient(135deg,#9E331A,#B7472A 55%,#132238); color: #fff; }
+.pptx-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pptx-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.pptx-filename { font-weight: 700; font-size: 14px; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pptx-sub { font-size: 12px; opacity: .88; }
+.pptx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pptx-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 5px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background .15s, transform .1s; white-space: nowrap; }
+.pptx-btn:hover { background: rgba(255,255,255,.24); }
+.pptx-btn.active { background: #fff; color: #9E331A; border-color: #fff; }
+.pptx-btn.primary { background: #D9642C; border-color: #f08a58; }
+.pptx-btn.primary:hover { background: #e3723b; }
+.pptx-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: #262e38; border-bottom: 1px solid rgba(255,255,255,.08); color: #e2e8f0; font-size: 12.5px; }
+.pptx-nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pptx-tbtn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); color: #f1f5f9; font-size: 12px; font-weight: 600; cursor: pointer; }
+.pptx-tbtn:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+.pptx-tbtn:disabled { opacity: .4; cursor: not-allowed; }
+.pptx-page-ind { font-weight: 700; min-width: 86px; text-align: center; color: #fff; font-variant-numeric: tabular-nums; }
+.pptx-stage-outer { position: relative; background: #181d24; padding: 18px 16px; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+.pptx-stage-outer.grid-mode { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; justify-items: center; max-height: 76vh; padding: 18px; }
+.pptx-slide-shell { position: relative; box-shadow: 0 10px 34px rgba(0,0,0,.45); background: #fff; overflow: hidden; flex-shrink: 0; border-radius: 2px; }
+.pptx-slide-canvas { position: relative; transform-origin: top left; overflow: hidden; user-select: text; -webkit-font-smoothing: antialiased; }
+.pptx-slide-canvas * { box-sizing: border-box; }
+.pptx-el { position: absolute; }
+.pptx-shape-link { cursor: pointer; transition: filter .14s, transform .14s; }
+.pptx-shape-link:hover { filter: brightness(.95); }
+.pptx-run-link { cursor: pointer; text-decoration: underline; }
+.pptx-run-link:hover { opacity: .82; }
+.pptx-audio-btn { cursor: pointer; transition: transform .15s, filter .15s; }
+.pptx-audio-btn:hover { transform: scale(1.08); }
+.pptx-audio-btn.playing { animation: pptxPulse 1.1s infinite ease-in-out; }
+@keyframes pptxPulse { 0%,100% { filter: drop-shadow(0 0 2px rgba(210,71,38,.4)); } 50% { filter: drop-shadow(0 0 10px rgba(210,71,38,.95)); } }
+.pptx-audio-badge { position: absolute; right: -4px; bottom: -4px; background: #D24726; color: #fff; font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 999px; line-height: 1.2; pointer-events: none; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.pptx-side-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 12; width: 40px; height: 54px; border: none; border-radius: 6px; background: rgba(15,23,42,.52); color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: .22; transition: opacity .18s, background .18s; }
+.pptx-stage-outer:hover .pptx-side-arrow { opacity: .85; }
+.pptx-side-arrow:hover { background: rgba(210,71,38,.92); opacity: 1 !important; }
+.pptx-side-arrow.prev { left: 10px; }
+.pptx-side-arrow.next { right: 10px; }
+.pptx-side-arrow:disabled { display: none; }
+.pptx-grid-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; width: 100%; }
+.pptx-grid-item:hover .pptx-slide-shell { outline: 2px solid #D9642C; }
+.pptx-grid-label { color: #cbd5e1; font-size: 12px; font-weight: 600; }
+.pptx-thumbs { display: flex; gap: 10px; padding: 10px 14px; background: #141920; border-top: 1px solid rgba(255,255,255,.08); overflow-x: auto; scrollbar-width: thin; }
+.pptx-thumbs.hidden { display: none; }
+.pptx-thumb { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border-radius: 5px; border: 2px solid transparent; background: rgba(255,255,255,.04); cursor: pointer; transition: border-color .15s, background .15s; }
+.pptx-thumb:hover { background: rgba(255,255,255,.10); }
+.pptx-thumb.active { border-color: #D9642C; background: rgba(217,100,44,.16); }
+.pptx-thumb-box { position: relative; overflow: hidden; background: #fff; border-radius: 2px; pointer-events: none; }
+.pptx-thumb-num { font-size: 11px; color: #cbd5e1; font-weight: 600; }
+.pptx-thumb.active .pptx-thumb-num { color: #ffb394; }
+.pptx-viewer-wrap.pptx-fullscreen { position: fixed; inset: 0; z-index: 99999; margin: 0; border-radius: 0; border: none; display: flex; flex-direction: column; background: #0f1318; }
+.pptx-viewer-wrap.pptx-fullscreen .pptx-stage-outer { flex: 1 1 auto; min-height: 0; padding: 14px; }
+.pptx-viewer-wrap.pptx-fullscreen .pptx-thumbs { flex: 0 0 auto; }
+.pptx-table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
+.pptx-table td { overflow: hidden; word-break: break-word; }
+.xl-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pptx-quick-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 6px; border: 1px solid #9E331A; background: #B7472A; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; transition: background .15s; }
+.pptx-quick-btn:hover { background: #9E331A; }
+@media (max-width: 640px) {
+  .pptx-stage-outer { padding: 10px 6px; min-height: 240px; }
+  .pptx-filename { max-width: 180px; }
+  .pptx-side-arrow { width: 32px; height: 42px; font-size: 18px; }
+}
+
 </style>
 
 </head>
@@ -881,7 +948,7 @@
     <div class="card" style="border-left-color:#D9642C;">
       <h2 class="section-title"><span class="num">4.</span> Thực hành Tin học</h2>
       <p class="lede" data-ce>Mục riêng dành cho học phần Năng lực số &amp; Khai thác thông tin — tách biệt với nhật ký thực hành xưởng ô tô.</p>
-      <div class="xl-quick-bar"><div><strong>📊 Trình đọc bảng tính Excel đầy đủ (Không cắt chữ, không mất ô)</strong><span>Hỗ trợ <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code> nhiều sheet, ô gộp, công thức &amp; màu sắc chuẩn Excel.</span></div><button type="button" class="xl-quick-btn" onclick="openQuickExcelReader()">📂 Mở file Excel từ máy…</button></div>
+      <div class="xl-quick-bar"><div><strong>📊📽️ Trình đọc Excel &amp; PowerPoint hoàn chỉnh ngay trên web</strong><span>Hỗ trợ <code>.xlsx/.xls/.csv</code> (nhiều sheet, công thức, ô gộp) và <code>.pptx</code> (đầy đủ bố cục, ảnh, liên kết slide, âm thanh, bảng &amp; biểu đồ).</span></div><div class="xl-quick-actions"><button type="button" class="xl-quick-btn" onclick="openQuickExcelReader()">📊 Mở file Excel…</button><button type="button" class="pptx-quick-btn" onclick="openQuickPptxReader()">📽️ Mở file PowerPoint (.pptx)…</button></div></div>
       <div class="grid-2" id="itGrid">
         <div class="wcard" id="wc5">
           <div class="thumb" data-ce style="background:linear-gradient(135deg,#D9642C,#132238);">TIN HỌC</div>
@@ -1349,10 +1416,10 @@
   <select id="lpSel"></select>
   <label for="lpName">3. Tên bài (không bắt buộc)</label>
   <input id="lpName" type="text" placeholder="Bỏ trống = tự lấy tên từ Drive / tên file">
-  <label>4. Hoặc tải file Excel / Word trực tiếp từ máy (lưu lên web)</label>
+  <label>4. Hoặc tải file PowerPoint / Excel / Word từ máy (lưu lên web)</label>
   <div class="lp-upload-row">
-    <button type="button" id="lpPickFile" class="lp-upload-btn">📤 Chọn file Excel / Word từ máy…</button>
-    <input type="file" id="lpFileInput" accept=".xlsx,.xls,.xlsm,.csv,.docx,.doc,.pdf" style="display:none">
+    <button type="button" id="lpPickFile" class="lp-upload-btn">📤 Chọn file PowerPoint / Excel / Word…</button>
+    <input type="file" id="lpFileInput" accept=".pptx,.xlsx,.xls,.xlsm,.csv,.docx,.doc,.pdf" style="display:none">
   </div>
   <div id="lpFilePill" class="lp-file-pill"><span id="lpFileLabel"></span><button type="button" id="lpFileClear" title="Bỏ chọn file">✕</button></div>
   <label for="lpWordFile" style="margin-top:6px;font-weight:500;opacity:.85;">Hoặc đường dẫn file trên máy chủ (tuỳ chọn)</label>
@@ -1494,14 +1561,34 @@
         host.innerHTML = '<div class="dv-msg" style="color:#922B21;">Không tải trực tiếp được từ Drive (' + dvEsc(err.message) + '). Bạn có thể mở trong Google Drive hoặc tải về rồi dùng nút <b>Mở file Excel từ máy</b>.</div>';
       });
     }
+    else if(a==='open-pptx-native'){
+      const f = st.cur && st.cur.file;
+      if(!f) return;
+      dvRender(panel,'<div class="dv-prev"><button type="button" data-drive="back">← Quay lại danh sách</button><strong>📽️ '+dvEsc(f.name)+'</strong><button type="button" class="dv-fullbtn" data-drive="full">⛶ Xem toàn diện</button><button type="button" class="dv-exit" data-drive="exitfull">✕ Thoát</button></div><div class="dv-pptx-host"><div class="dv-msg">⏳ Đang tải bài trình chiếu PowerPoint từ Google Drive…</div></div>');
+      const host = panel.querySelector('.dv-pptx-host');
+      const dlUrl = f.mimeType === 'application/vnd.google-apps.presentation'
+        ? ('https://www.googleapis.com/drive/v3/files/' + f.id + '/export?mimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation&key=' + DRIVE_API_KEY)
+        : ('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media&key=' + DRIVE_API_KEY);
+      fetch(dlUrl).then(r => {
+        if(!r.ok) throw new Error('Drive API trả về mã ' + r.status);
+        return r.arrayBuffer();
+      }).then(buf => {
+        host.innerHTML = '';
+        renderPptxViewerInto(host, new Uint8Array(buf), isPptxFileName(f.name) ? f.name : (f.name + '.pptx'), 'drive');
+      }).catch(err => {
+        host.innerHTML = '<div class="dv-msg" style="color:#922B21;">Không tải trực tiếp được từ Drive (' + dvEsc(err.message) + '). Bạn có thể mở trong Google Drive hoặc tải về rồi dùng nút <b>Mở file PowerPoint</b>.</div>';
+      });
+    }
     else if(a==='open'){
       const f=st.files[+el.dataset.i];
       if(f.mimeType===DV_FOLDER){ st.path.push({id:f.id,name:f.name}); return dvLoad(panel); }
       const u=dvPreview(f), eu=dvEdit(f), editing=!!eu && document.body.classList.contains('edit-mode');
       const isXlDrive = /spreadsheet|excel/i.test(f.mimeType) || isExcelFileName(f.name);
+      const isPptxDrive = /presentation|powerpoint/i.test(f.mimeType) || isPptxFileName(f.name);
       st.cur={u:u,eu:eu,file:f};
       dvRender(panel,'<div class="dv-prev"><button type="button" data-drive="back">← Quay lại danh sách</button><strong>'+dvEsc(f.name)+'</strong>'+
         (isXlDrive?'<button type="button" class="dv-editbtn" style="background:#1D6F42;color:#fff;border-color:#1D6F42;" data-drive="open-excel-native">📊 Đọc đầy đủ mọi ô</button>':'')+
+        (isPptxDrive?'<button type="button" class="dv-editbtn" style="background:#B7472A;color:#fff;border-color:#B7472A;" data-drive="open-pptx-native">📽️ Đọc PowerPoint hoàn chỉnh</button>':'')+
         (eu?'<button type="button" class="dv-editbtn" data-drive="toggleedit">'+(editing?'👁 Chế độ xem':'✏️ Sửa trực tiếp')+'</button>':'')+
         (u?'<button type="button" class="dv-fullbtn" data-drive="full">⛶ Xem toàn diện</button>':'')+
         '<button type="button" class="dv-exit" data-drive="exitfull">✕ Thoát</button></div>'+
@@ -2096,6 +2183,7 @@
     if(!u8 || u8.byteLength < 4) return 'empty';
     const fn = String(fileName || '').toLowerCase();
     if(u8[0]===0x50 && u8[1]===0x4B && u8[2]===0x03 && u8[3]===0x04){
+      if(/\.(pptx|ppsx|potx)$/.test(fn)) return 'pptx';
       if(/\.(xlsx|xlsm)$/.test(fn)) return 'xlsx';
       return 'docx';
     }
@@ -3273,6 +3361,1834 @@
 
 
 
+
+  // ===== TRÌNH ĐỌC POWERPOINT (.PPTX) HOÀN CHỈNH — ĐẦY ĐỦ BỐ CỤC, ẢNH, LIÊN KẾT, ÂM THANH, BẢNG & BIỂU ĐỒ =====
+  function isPptxFileName(name){
+    return /\.(pptx|ppsx|potx)$/i.test(String(name || ''));
+  }
+
+  async function isZipPptx(u8){
+    try {
+      if(!u8 || u8.byteLength < 30 || u8[0] !== 0x50 || u8[1] !== 0x4B) return false;
+      const entries = await unzipDocxEntries(u8);
+      return !!(entries && (entries.has('ppt/presentation.xml') || [...entries.keys()].some(k => /^ppt\/slides\/slide\d+\.xml$/i.test(k))));
+    } catch(_) { return false; }
+  }
+
+  function pptxNormPath(basePath, relTarget){
+    if(!relTarget) return '';
+    if(/^[a-z]+:/i.test(relTarget)) return relTarget;
+    if(relTarget.startsWith('/')) return relTarget.replace(/^\/+/, '');
+    const parts = basePath.split('/');
+    parts.pop();
+    for(const seg of relTarget.split('/')){
+      if(!seg || seg === '.') continue;
+      if(seg === '..') parts.pop();
+      else parts.push(seg);
+    }
+    return parts.join('/');
+  }
+
+  function pptxParseXml(bytes){
+    if(!bytes) return null;
+    const txt = new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF/, '');
+    return new DOMParser().parseFromString(txt, 'application/xml');
+  }
+
+  function pptxDirectChildren(el, localName){
+    if(!el) return [];
+    const out = [];
+    for(let c = el.firstElementChild; c; c = c.nextElementSibling){
+      if(!localName || c.localName === localName) out.push(c);
+    }
+    return out;
+  }
+
+  function pptxFirstChild(el, localName){
+    if(!el) return null;
+    for(let c = el.firstElementChild; c; c = c.nextElementSibling){
+      if(c.localName === localName) return c;
+    }
+    return null;
+  }
+
+  function pptxFindDesc(el, localName){
+    if(!el) return null;
+    const list = el.getElementsByTagName('*');
+    for(let i = 0; i < list.length; i++){
+      if(list[i].localName === localName) return list[i];
+    }
+    return null;
+  }
+
+  function pptxFindAllDesc(el, localName){
+    if(!el) return [];
+    const out = [];
+    const list = el.getElementsByTagName('*');
+    for(let i = 0; i < list.length; i++){
+      if(list[i].localName === localName) out.push(list[i]);
+    }
+    return out;
+  }
+
+  function pptxAttr(el, name){
+    if(!el) return null;
+    if(el.hasAttribute(name)) return el.getAttribute(name);
+    for(let i = 0; i < el.attributes.length; i++){
+      const a = el.attributes[i];
+      if(a.localName === name || a.name === name) return a.value;
+    }
+    return null;
+  }
+
+  function pptxParseRels(entries, xmlPath){
+    const map = {};
+    const slash = xmlPath.lastIndexOf('/');
+    const relPath = slash >= 0
+      ? (xmlPath.slice(0, slash) + '/_rels/' + xmlPath.slice(slash + 1) + '.rels')
+      : ('_rels/' + xmlPath + '.rels');
+    const bytes = entries.get(relPath);
+    if(!bytes) return map;
+    const doc = pptxParseXml(bytes);
+    if(!doc) return map;
+    for(const r of pptxFindAllDesc(doc, 'Relationship')){
+      const id = r.getAttribute('Id');
+      const target = r.getAttribute('Target') || '';
+      const mode = r.getAttribute('TargetMode') || '';
+      const type = r.getAttribute('Type') || '';
+      if(id){
+        map[id] = {
+          id,
+          target: mode === 'External' ? target : pptxNormPath(xmlPath, target),
+          rawTarget: target,
+          external: mode === 'External',
+          type
+        };
+      }
+    }
+    return map;
+  }
+
+  const PPTX_PRESET_COLORS = {
+    black:'000000', white:'FFFFFF', red:'FF0000', green:'008000', blue:'0000FF',
+    yellow:'FFFF00', cyan:'00FFFF', magenta:'FF00FF', gray:'808080', grey:'808080',
+    dkGray:'A9A9A9', ltGray:'D3D3D3', orange:'FFA500', navy:'000080', teal:'008080',
+    purple:'800080', maroon:'800000', silver:'C0C0C0', lime:'00FF00', olive:'808000'
+  };
+
+  function pptxApplyColorMod(hex, clrEl){
+    if(!hex) return null;
+    hex = hex.replace(/^#/, '');
+    if(hex.length !== 6) return '#' + hex;
+    let r = parseInt(hex.slice(0,2), 16);
+    let g = parseInt(hex.slice(2,4), 16);
+    let b = parseInt(hex.slice(4,6), 16);
+    let alpha = 1;
+    if(clrEl){
+      for(let c = clrEl.firstElementChild; c; c = c.nextElementSibling){
+        const val = parseInt(c.getAttribute('val') || '0', 10) / 100000;
+        if(c.localName === 'alpha'){ alpha = Math.max(0, Math.min(1, val)); }
+        else if(c.localName === 'tint'){
+          r = Math.round(r + (255 - r) * (1 - val));
+          g = Math.round(g + (255 - g) * (1 - val));
+          b = Math.round(b + (255 - b) * (1 - val));
+        } else if(c.localName === 'shade'){
+          r = Math.round(r * val); g = Math.round(g * val); b = Math.round(b * val);
+        } else if(c.localName === 'lumMod'){
+          r = Math.round(Math.min(255, r * val));
+          g = Math.round(Math.min(255, g * val));
+          b = Math.round(Math.min(255, b * val));
+        } else if(c.localName === 'lumOff'){
+          const add = Math.round(255 * val);
+          r = Math.max(0, Math.min(255, r + add));
+          g = Math.max(0, Math.min(255, g + add));
+          b = Math.max(0, Math.min(255, b + add));
+        }
+      }
+    }
+    if(alpha < 0.999) return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')';
+    return '#' + [r,g,b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2,'0')).join('');
+  }
+
+  function pptxResolveColor(parentEl, theme, clrMap){
+    if(!parentEl) return null;
+    for(let c = parentEl.firstElementChild; c; c = c.nextElementSibling){
+      const ln = c.localName;
+      if(ln === 'srgbClr'){
+        return pptxApplyColorMod(c.getAttribute('val') || '000000', c);
+      }
+      if(ln === 'schemeClr'){
+        let key = c.getAttribute('val') || '';
+        if(clrMap && clrMap[key]) key = clrMap[key];
+        const base = (theme && theme.colors && theme.colors[key]) || (key === 'lt1' || key === 'bg1' ? 'FFFFFF' : '111827');
+        return pptxApplyColorMod(base, c);
+      }
+      if(ln === 'sysClr'){
+        return pptxApplyColorMod(c.getAttribute('lastClr') || '000000', c);
+      }
+      if(ln === 'prstClr'){
+        const p = PPTX_PRESET_COLORS[c.getAttribute('val')] || '000000';
+        return pptxApplyColorMod(p, c);
+      }
+    }
+    return null;
+  }
+
+  function pptxResolveFill(containerEl, theme, clrMap, rels, mediaUrlFn){
+    if(!containerEl) return null;
+    if(pptxFirstChild(containerEl, 'noFill')) return { type: 'none' };
+    const solid = pptxFirstChild(containerEl, 'solidFill');
+    if(solid){
+      const col = pptxResolveColor(solid, theme, clrMap);
+      return col ? { type: 'solid', css: col } : null;
+    }
+    const grad = pptxFirstChild(containerEl, 'gradFill');
+    if(grad){
+      const gsLst = pptxFirstChild(grad, 'gsLst');
+      const stops = [];
+      if(gsLst){
+        for(const gs of pptxDirectChildren(gsLst, 'gs')){
+          const pos = (parseInt(gs.getAttribute('pos') || '0', 10) / 1000).toFixed(1) + '%';
+          const col = pptxResolveColor(gs, theme, clrMap) || '#ffffff';
+          stops.push(col + ' ' + pos);
+        }
+      }
+      const lin = pptxFirstChild(grad, 'lin');
+      const ang = lin ? ((parseInt(lin.getAttribute('ang') || '0', 10) / 60000) + 90) % 360 : 180;
+      if(stops.length >= 2) return { type: 'gradient', css: 'linear-gradient(' + ang.toFixed(1) + 'deg,' + stops.join(',') + ')' };
+      if(stops.length === 1) return { type: 'solid', css: stops[0].split(' ')[0] };
+    }
+    const blipFill = pptxFirstChild(containerEl, 'blipFill');
+    if(blipFill && rels && mediaUrlFn){
+      const blip = pptxFirstChild(blipFill, 'blip');
+      const rId = blip ? (pptxAttr(blip, 'embed') || pptxAttr(blip, 'link')) : null;
+      if(rId && rels[rId] && !rels[rId].external){
+        const url = mediaUrlFn(rels[rId].target);
+        if(url) return { type: 'image', css: 'url("' + url + '") center/cover no-repeat', url };
+      }
+    }
+    return null;
+  }
+
+  function pptxParseTheme(entries, themePath){
+    const theme = {
+      colors: {
+        dk1:'000000', lt1:'FFFFFF', dk2:'1F2937', lt2:'E5E7EB',
+        accent1:'D16349', accent2:'2B579A', accent3:'1E8449', accent4:'646B86', accent5:'9E7C7C', accent6:'7090A0',
+        hlink:'0066CC', folHlink:'663399'
+      },
+      majorFont: 'Georgia, serif',
+      minorFont: 'Calibri, "Segoe UI", Arial, sans-serif'
+    };
+    const bytes = themePath ? entries.get(themePath) : null;
+    if(!bytes) return theme;
+    const doc = pptxParseXml(bytes);
+    if(!doc) return theme;
+    const clrScheme = pptxFindDesc(doc, 'clrScheme');
+    if(clrScheme){
+      for(let c = clrScheme.firstElementChild; c; c = c.nextElementSibling){
+        const srgb = pptxFirstChild(c, 'srgbClr');
+        const sys = pptxFirstChild(c, 'sysClr');
+        if(srgb && srgb.getAttribute('val')) theme.colors[c.localName] = srgb.getAttribute('val');
+        else if(sys && sys.getAttribute('lastClr')) theme.colors[c.localName] = sys.getAttribute('lastClr');
+      }
+    }
+    const mj = pptxFindDesc(doc, 'majorFont');
+    const mn = pptxFindDesc(doc, 'minorFont');
+    const mjLat = mj && pptxFirstChild(mj, 'latin');
+    const mnLat = mn && pptxFirstChild(mn, 'latin');
+    if(mjLat && mjLat.getAttribute('typeface')) theme.majorFont = '"' + mjLat.getAttribute('typeface') + '", Georgia, serif';
+    if(mnLat && mnLat.getAttribute('typeface')) theme.minorFont = '"' + mnLat.getAttribute('typeface') + '", "Segoe UI", Arial, sans-serif';
+    return theme;
+  }
+
+  function pptxReadXfrm(el){
+    if(!el) return null;
+    const xfrm = pptxFirstChild(el, 'xfrm') || (el.localName === 'xfrm' ? el : null);
+    if(!xfrm) return null;
+    const off = pptxFirstChild(xfrm, 'off');
+    const ext = pptxFirstChild(xfrm, 'ext');
+    if(!off || !ext) return null;
+    const x = parseInt(off.getAttribute('x') || '0', 10);
+    const y = parseInt(off.getAttribute('y') || '0', 10);
+    const cx = parseInt(ext.getAttribute('cx') || '0', 10);
+    const cy = parseInt(ext.getAttribute('cy') || '0', 10);
+    const rot = parseInt(xfrm.getAttribute('rot') || '0', 10) / 60000;
+    const flipH = xfrm.getAttribute('flipH') === '1';
+    const flipV = xfrm.getAttribute('flipV') === '1';
+    const chOff = pptxFirstChild(xfrm, 'chOff');
+    const chExt = pptxFirstChild(xfrm, 'chExt');
+    return {
+      x, y, cx, cy, rot, flipH, flipV,
+      chX: chOff ? parseInt(chOff.getAttribute('x') || '0', 10) : 0,
+      chY: chOff ? parseInt(chOff.getAttribute('y') || '0', 10) : 0,
+      chCx: chExt ? parseInt(chExt.getAttribute('cx') || '0', 10) : 0,
+      chCy: chExt ? parseInt(chExt.getAttribute('cy') || '0', 10) : 0
+    };
+  }
+
+  function pptxShadowCss(spPr, theme, clrMap, isFilter){
+    const effLst = spPr && pptxFirstChild(spPr, 'effectLst');
+    const shdw = effLst && pptxFirstChild(effLst, 'outerShdw');
+    if(!shdw) return '';
+    const EMU = 9525;
+    const blur = Math.max(0, parseInt(shdw.getAttribute('blurRad') || '38100', 10) / EMU);
+    const dist = Math.max(0, parseInt(shdw.getAttribute('dist') || '25400', 10) / EMU);
+    const dirDeg = parseInt(shdw.getAttribute('dir') || '2700000', 10) / 60000;
+    const rad = (dirDeg * Math.PI) / 180;
+    const dx = Math.cos(rad) * dist;
+    const dy = Math.sin(rad) * dist;
+    const col = pptxResolveColor(shdw, theme, clrMap) || 'rgba(0,0,0,0.28)';
+    if(isFilter) return 'drop-shadow(' + dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px ' + (blur * 0.7).toFixed(1) + 'px ' + col + ')';
+    return dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px ' + blur.toFixed(1) + 'px ' + col;
+  }
+
+  function pptxMimeForPath(path){
+    const p = String(path || '').toLowerCase();
+    if(p.endsWith('.png')) return 'image/png';
+    if(p.endsWith('.jpg') || p.endsWith('.jpeg')) return 'image/jpeg';
+    if(p.endsWith('.gif')) return 'image/gif';
+    if(p.endsWith('.webp')) return 'image/webp';
+    if(p.endsWith('.svg')) return 'image/svg+xml';
+    if(p.endsWith('.bmp')) return 'image/bmp';
+    if(p.endsWith('.wav')) return 'audio/wav';
+    if(p.endsWith('.mp3')) return 'audio/mpeg';
+    if(p.endsWith('.m4a')) return 'audio/mp4';
+    if(p.endsWith('.ogg')) return 'audio/ogg';
+    if(p.endsWith('.mp4')) return 'video/mp4';
+    return 'application/octet-stream';
+  }
+
+  function pptxParseChart(entries, chartPath, theme, clrMap){
+    const bytes = entries.get(chartPath);
+    if(!bytes) return null;
+    const doc = pptxParseXml(bytes);
+    if(!doc) return null;
+    const chartEl = pptxFindDesc(doc, 'chart');
+    if(!chartEl) return null;
+
+    // Title
+    let title = '';
+    const titleEl = pptxFirstChild(chartEl, 'title');
+    if(titleEl){
+      title = pptxFindAllDesc(titleEl, 't').map(t => t.textContent || '').join('').trim();
+    }
+
+    const plotArea = pptxFirstChild(chartEl, 'plotArea');
+    if(!plotArea) return null;
+    const chartTypes = ['barChart', 'lineChart', 'pieChart', 'doughnutChart', 'areaChart'];
+    let typeNode = null, chartType = 'barChart';
+    for(const ct of chartTypes){
+      const found = pptxFirstChild(plotArea, ct);
+      if(found){ typeNode = found; chartType = ct; break; }
+    }
+    if(!typeNode) return null;
+
+    const barDirEl = pptxFirstChild(typeNode, 'barDir');
+    const barDir = barDirEl ? (barDirEl.getAttribute('val') || 'col') : 'col';
+    const grpEl = pptxFirstChild(typeNode, 'grouping');
+    const grouping = grpEl ? (grpEl.getAttribute('val') || 'clustered') : 'clustered';
+    const dLbls = pptxFirstChild(typeNode, 'dLbls');
+    const showValEl = dLbls && pptxFirstChild(dLbls, 'showVal');
+    const showVal = showValEl ? showValEl.getAttribute('val') !== '0' : false;
+
+    const palette = [
+      '#' + (theme.colors.accent1 || 'D16349'),
+      '#' + (theme.colors.accent2 || '2B579A'),
+      '#' + (theme.colors.accent3 || '1E8449'),
+      '#' + (theme.colors.accent4 || '646B86'),
+      '#' + (theme.colors.accent5 || '9E7C7C'),
+      '#' + (theme.colors.accent6 || '7090A0')
+    ];
+
+    const series = [];
+    let categories = [];
+    const serNodes = pptxDirectChildren(typeNode, 'ser');
+    serNodes.forEach((ser, sIdx) => {
+      let name = 'Chuỗi ' + (sIdx + 1);
+      const tx = pptxFirstChild(ser, 'tx');
+      if(tx){
+        const v = pptxFindDesc(tx, 'v');
+        if(v && v.textContent) name = v.textContent.trim();
+      }
+      const spPr = pptxFirstChild(ser, 'spPr');
+      const fillObj = pptxResolveFill(spPr, theme, clrMap, null, null);
+      const color = (fillObj && fillObj.type === 'solid') ? fillObj.css : palette[sIdx % palette.length];
+
+      const catNode = pptxFirstChild(ser, 'cat');
+      if(catNode && !categories.length){
+        const pts = pptxFindAllDesc(catNode, 'pt');
+        const arr = [];
+        pts.forEach(pt => {
+          const idx = parseInt(pt.getAttribute('idx') || String(arr.length), 10);
+          const v = pptxFirstChild(pt, 'v');
+          arr[idx] = v ? (v.textContent || '').trim() : '';
+        });
+        categories = arr;
+      }
+
+      const valNode = pptxFirstChild(ser, 'val');
+      const vals = [];
+      if(valNode){
+        const pts = pptxFindAllDesc(valNode, 'pt');
+        pts.forEach(pt => {
+          const idx = parseInt(pt.getAttribute('idx') || String(vals.length), 10);
+          const v = pptxFirstChild(pt, 'v');
+          vals[idx] = v ? (parseFloat(v.textContent || '0') || 0) : 0;
+        });
+      }
+      series.push({ name, color, values: vals });
+    });
+
+    if(!categories.length && series.length){
+      categories = series[0].values.map((_, i) => String(i + 1));
+    }
+    return { title, chartType, barDir, grouping, showVal, categories, series, palette };
+  }
+
+  function renderPptxChartSvg(chart, w, h){
+    const W = Math.max(220, Math.round(w));
+    const H = Math.max(140, Math.round(h));
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const padTop = chart.title ? 34 : 16;
+    const showLegend = chart.series.length > 1 || chart.chartType === 'pieChart' || chart.chartType === 'doughnutChart';
+    const padBottom = showLegend ? 48 : 34;
+    const padLeft = 46;
+    const padRight = 18;
+    const pw = Math.max(80, W - padLeft - padRight);
+    const ph = Math.max(60, H - padTop - padBottom);
+
+    let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" style="display:block;background:#fff;border-radius:4px;font-family:Calibri,Segoe UI,Arial,sans-serif;">';
+    if(chart.title){
+      svg += '<text x="' + (W / 2) + '" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">' + esc(chart.title) + '</text>';
+    }
+
+    if(chart.chartType === 'pieChart' || chart.chartType === 'doughnutChart'){
+      const vals = (chart.series[0] && chart.series[0].values) || [];
+      const total = vals.reduce((a,b) => a + Math.max(0, b), 0) || 1;
+      const cx = W * 0.38, cy = padTop + ph / 2;
+      const r = Math.min(pw * 0.34, ph * 0.44);
+      const innerR = chart.chartType === 'doughnutChart' ? r * 0.52 : 0;
+      let startAng = -Math.PI / 2;
+      vals.forEach((v, idx) => {
+        const frac = Math.max(0, v) / total;
+        const ang = frac * Math.PI * 2;
+        const endAng = startAng + ang;
+        const large = ang > Math.PI ? 1 : 0;
+        const x1 = cx + r * Math.cos(startAng), y1 = cy + r * Math.sin(startAng);
+        const x2 = cx + r * Math.cos(endAng), y2 = cy + r * Math.sin(endAng);
+        const col = chart.palette[idx % chart.palette.length];
+        if(innerR > 0){
+          const ix1 = cx + innerR * Math.cos(endAng), iy1 = cy + innerR * Math.sin(endAng);
+          const ix2 = cx + innerR * Math.cos(startAng), iy2 = cy + innerR * Math.sin(startAng);
+          svg += '<path d="M'+x1.toFixed(1)+','+y1.toFixed(1)+' A'+r+','+r+' 0 '+large+',1 '+x2.toFixed(1)+','+y2.toFixed(1)+' L'+ix1.toFixed(1)+','+iy1.toFixed(1)+' A'+innerR+','+innerR+' 0 '+large+',0 '+ix2.toFixed(1)+','+iy2.toFixed(1)+' Z" fill="'+col+'" stroke="#fff" stroke-width="1.5"/>';
+        } else {
+          svg += '<path d="M'+cx+','+cy+' L'+x1.toFixed(1)+','+y1.toFixed(1)+' A'+r+','+r+' 0 '+large+',1 '+x2.toFixed(1)+','+y2.toFixed(1)+' Z" fill="'+col+'" stroke="#fff" stroke-width="1.5"/>';
+        }
+        startAng = endAng;
+      });
+      const lx = W * 0.72;
+      chart.categories.forEach((cat, idx) => {
+        const ly = padTop + 14 + idx * 18;
+        if(ly > H - 10) return;
+        const col = chart.palette[idx % chart.palette.length];
+        const v = vals[idx] != null ? (' (' + vals[idx] + ')') : '';
+        svg += '<rect x="'+lx+'" y="'+(ly-9)+'" width="10" height="10" rx="2" fill="'+col+'"/><text x="'+(lx+15)+'" y="'+ly+'" font-size="11" fill="#334155">'+esc(cat + v)+'</text>';
+      });
+      svg += '</svg>';
+      return svg;
+    }
+
+    // Compute nice max for bar/line/area charts
+    const nCats = Math.max(1, chart.categories.length);
+    let rawMax = 0;
+    if(chart.grouping === 'stacked'){
+      for(let i = 0; i < nCats; i++){
+        let sum = 0;
+        chart.series.forEach(s => { sum += Math.max(0, s.values[i] || 0); });
+        if(sum > rawMax) rawMax = sum;
+      }
+    } else {
+      chart.series.forEach(s => s.values.forEach(v => { if(v > rawMax) rawMax = v; }));
+    }
+    if(rawMax <= 0) rawMax = 10;
+    const stepBase = Math.pow(10, Math.floor(Math.log10(rawMax)));
+    let step = stepBase;
+    const candidates = [0.2, 0.25, 0.5, 1, 2, 2.5, 5];
+    for(const m of candidates){
+      if(rawMax / (stepBase * m) <= 7){ step = stepBase * m; break; }
+    }
+    const maxVal = Math.ceil((rawMax * 1.08) / step) * step;
+    const ticks = [];
+    for(let v = 0; v <= maxVal + step * 0.01; v += step) ticks.push(Math.round(v * 1000) / 1000);
+
+    // Horizontal bar chart vs vertical column/line/area chart
+    if(chart.chartType === 'barChart' && chart.barDir === 'bar'){
+      const pL = Math.min(130, W * 0.3);
+      const bwArea = Math.max(80, W - pL - padRight);
+      ticks.forEach(tv => {
+        const x = pL + (tv / maxVal) * bwArea;
+        svg += '<line x1="'+x.toFixed(1)+'" y1="'+padTop+'" x2="'+x.toFixed(1)+'" y2="'+(padTop+ph)+'" stroke="#e2e8f0" stroke-width="1"/>';
+        svg += '<text x="'+x.toFixed(1)+'" y="'+(padTop+ph+14)+'" text-anchor="middle" font-size="10.5" fill="#475569">'+esc(tv)+'</text>';
+      });
+      const slotH = ph / nCats;
+      const barH = Math.max(6, (slotH * 0.68) / Math.max(1, chart.series.length));
+      chart.categories.forEach((cat, ci) => {
+        const yBase = padTop + ci * slotH + (slotH - barH * chart.series.length) / 2;
+        svg += '<text x="'+(pL-6)+'" y="'+(padTop + ci * slotH + slotH / 2 + 4)+'" text-anchor="end" font-size="11" fill="#334155">'+esc(cat)+'</text>';
+        chart.series.forEach((ser, si) => {
+          const val = Math.max(0, ser.values[ci] || 0);
+          const wBar = (val / maxVal) * bwArea;
+          const y = yBase + si * barH;
+          svg += '<rect x="'+pL+'" y="'+y.toFixed(1)+'" width="'+wBar.toFixed(1)+'" height="'+(barH-1).toFixed(1)+'" fill="'+ser.color+'" rx="2"/>';
+          if(chart.showVal){
+            svg += '<text x="'+(pL+wBar+4).toFixed(1)+'" y="'+(y+barH*0.72).toFixed(1)+'" font-size="10.5" font-weight="700" fill="#1e293b">'+esc(val)+'</text>';
+          }
+        });
+      });
+      svg += '</svg>';
+      return svg;
+    }
+
+    // Gridlines + Y-axis labels
+    ticks.forEach(tv => {
+      const y = padTop + ph - (tv / maxVal) * ph;
+      svg += '<line x1="'+padLeft+'" y1="'+y.toFixed(1)+'" x2="'+(padLeft+pw)+'" y2="'+y.toFixed(1)+'" stroke="'+(tv===0?'#94a3b8':'#e2e8f0')+'" stroke-width="'+(tv===0?'1.2':'1')+'"/>';
+      svg += '<text x="'+(padLeft-8)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10.5" fill="#475569">'+esc(tv)+'</text>';
+    });
+    svg += '<line x1="'+padLeft+'" y1="'+padTop+'" x2="'+padLeft+'" y2="'+(padTop+ph)+'" stroke="#94a3b8" stroke-width="1.2"/>';
+
+    const slotW = pw / nCats;
+    if(chart.chartType === 'barChart'){
+      const nSer = Math.max(1, chart.series.length);
+      const grpW = slotW * 0.62;
+      const barW = chart.grouping === 'stacked' ? grpW : Math.max(8, grpW / nSer);
+      chart.categories.forEach((cat, ci) => {
+        const cx = padLeft + ci * slotW + slotW / 2;
+        if(chart.grouping === 'stacked'){
+          let acc = 0;
+          chart.series.forEach(ser => {
+            const val = Math.max(0, ser.values[ci] || 0);
+            const bh = (val / maxVal) * ph;
+            const y = padTop + ph - ((acc + val) / maxVal) * ph;
+            svg += '<rect x="'+(cx - barW/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+ser.color+'" rx="1.5"/>';
+            acc += val;
+          });
+        } else {
+          const startX = cx - (barW * nSer) / 2;
+          chart.series.forEach((ser, si) => {
+            const val = Math.max(0, ser.values[ci] || 0);
+            const bh = (val / maxVal) * ph;
+            const x = startX + si * barW;
+            const y = padTop + ph - bh;
+            svg += '<rect x="'+(x + 1).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(4, barW - 2).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+ser.color+'" rx="2"/>';
+            if(chart.showVal){
+              svg += '<text x="'+(x + barW / 2).toFixed(1)+'" y="'+Math.max(padTop + 10, y - 5).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">'+esc(val)+'</text>';
+            }
+          });
+        }
+        // Category label (auto-wrap if long)
+        const words = String(cat || '').split(/\s+/);
+        const maxChars = Math.max(10, Math.floor(slotW / 6.2));
+        if(String(cat).length > maxChars && words.length > 1){
+          const mid = Math.ceil(words.length / 2);
+          svg += '<text x="'+cx.toFixed(1)+'" y="'+(padTop+ph+13)+'" text-anchor="middle" font-size="10.2" fill="#334155">'+esc(words.slice(0,mid).join(' '))+'</text>';
+          svg += '<text x="'+cx.toFixed(1)+'" y="'+(padTop+ph+25)+'" text-anchor="middle" font-size="10.2" fill="#334155">'+esc(words.slice(mid).join(' '))+'</text>';
+        } else {
+          svg += '<text x="'+cx.toFixed(1)+'" y="'+(padTop+ph+16)+'" text-anchor="middle" font-size="10.5" fill="#334155">'+esc(cat)+'</text>';
+        }
+      });
+    } else {
+      // Line or Area chart
+      chart.series.forEach(ser => {
+        const pts = chart.categories.map((_, ci) => {
+          const cx = padLeft + ci * slotW + slotW / 2;
+          const val = Math.max(0, ser.values[ci] || 0);
+          const y = padTop + ph - (val / maxVal) * ph;
+          return { x: cx, y, val };
+        });
+        if(chart.chartType === 'areaChart' && pts.length){
+          const d = 'M' + pts[0].x.toFixed(1) + ',' + (padTop+ph) + ' ' + pts.map(p => 'L' + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + ' L' + pts[pts.length-1].x.toFixed(1) + ',' + (padTop+ph) + ' Z';
+          svg += '<path d="'+d+'" fill="'+ser.color+'" fill-opacity="0.22"/>';
+        }
+        const poly = pts.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+        svg += '<polyline fill="none" stroke="'+ser.color+'" stroke-width="2.4" points="'+poly+'"/>';
+        pts.forEach(p => {
+          svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.6" fill="'+ser.color+'" stroke="#fff" stroke-width="1.2"/>';
+          if(chart.showVal){
+            svg += '<text x="'+p.x.toFixed(1)+'" y="'+(p.y-7).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">'+esc(p.val)+'</text>';
+          }
+        });
+      });
+      chart.categories.forEach((cat, ci) => {
+        const cx = padLeft + ci * slotW + slotW / 2;
+        svg += '<text x="'+cx.toFixed(1)+'" y="'+(padTop+ph+16)+'" text-anchor="middle" font-size="10.5" fill="#334155">'+esc(cat)+'</text>';
+      });
+    }
+
+    if(showLegend){
+      let lx = padLeft;
+      const ly = H - 10;
+      chart.series.forEach(ser => {
+        svg += '<rect x="'+lx+'" y="'+(ly-9)+'" width="10" height="10" rx="2" fill="'+ser.color+'"/>';
+        svg += '<text x="'+(lx+14)+'" y="'+ly+'" font-size="10.5" fill="#334155">'+esc(ser.name)+'</text>';
+        lx += Math.max(70, ser.name.length * 6.5 + 26);
+      });
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  async function parsePptxNative(u8){
+    const entries = await unzipDocxEntries(u8);
+    if(!entries || !entries.size) throw new Error('Không giải nén được tệp PowerPoint (.pptx).');
+    const presBytes = entries.get('ppt/presentation.xml');
+    if(!presBytes) throw new Error('Tệp không phải định dạng PowerPoint (.pptx) hợp lệ.');
+    const presDoc = pptxParseXml(presBytes);
+    const presRels = pptxParseRels(entries, 'ppt/presentation.xml');
+
+    const sldSz = pptxFindDesc(presDoc, 'sldSz');
+    const EMU = 9525;
+    const width = sldSz ? Math.round(parseInt(sldSz.getAttribute('cx') || '9144000', 10) / EMU) : 960;
+    const height = sldSz ? Math.round(parseInt(sldSz.getAttribute('cy') || '6858000', 10) / EMU) : 720;
+
+    // Ordered slide paths
+    const slidePaths = [];
+    for(const sldId of pptxFindAllDesc(presDoc, 'sldId')){
+      const rId = pptxAttr(sldId, 'id');
+      if(rId && presRels[rId] && presRels[rId].target){
+        slidePaths.push(presRels[rId].target);
+      }
+    }
+    if(!slidePaths.length){
+      [...entries.keys()]
+        .filter(k => /^ppt\/slides\/slide\d+\.xml$/i.test(k))
+        .sort((a,b) => parseInt(a.match(/(\d+)/)[1],10) - parseInt(b.match(/(\d+)/)[1],10))
+        .forEach(p => slidePaths.push(p));
+    }
+
+    const slideIndexByPath = {};
+    slidePaths.forEach((p, idx) => { slideIndexByPath[p.toLowerCase()] = idx; });
+
+    // Media ObjectURL cache (revoked when viewer is destroyed)
+    const objectUrls = [];
+    const mediaCache = new Map();
+    function getMediaUrl(path){
+      if(!path) return '';
+      if(mediaCache.has(path)) return mediaCache.get(path);
+      const bytes = entries.get(path);
+      if(!bytes) return '';
+      const url = URL.createObjectURL(new Blob([bytes], { type: pptxMimeForPath(path) }));
+      mediaCache.set(path, url);
+      objectUrls.push(url);
+      return url;
+    }
+
+    // Parse Slide Masters & Themes
+    const masterCache = new Map();
+    function loadMaster(masterPath){
+      if(!masterPath) return { theme: pptxParseTheme(entries, 'ppt/theme/theme1.xml'), clrMap: {}, bgEl: null, phMap: {}, bgShapes: [], rels: {} };
+      if(masterCache.has(masterPath)) return masterCache.get(masterPath);
+      const doc = pptxParseXml(entries.get(masterPath));
+      const rels = pptxParseRels(entries, masterPath);
+      let themePath = 'ppt/theme/theme1.xml';
+      for(const r of Object.values(rels)){
+        if(/\/theme$/i.test(r.type)){ themePath = r.target; break; }
+      }
+      const theme = pptxParseTheme(entries, themePath);
+      const clrMap = {};
+      const cm = doc && pptxFindDesc(doc, 'clrMap');
+      if(cm){
+        for(let i = 0; i < cm.attributes.length; i++){
+          clrMap[cm.attributes[i].name] = cm.attributes[i].value;
+        }
+      }
+      const cSld = doc && pptxFindDesc(doc, 'cSld');
+      const bgEl = cSld && pptxFirstChild(cSld, 'bg');
+      const spTree = cSld && pptxFirstChild(cSld, 'spTree');
+      const phMap = {};
+      const bgShapes = [];
+      if(spTree){
+        for(let c = spTree.firstElementChild; c; c = c.nextElementSibling){
+          if(c.localName === 'nvGrpSpPr' || c.localName === 'grpSpPr') continue;
+          const ph = pptxFindDesc(c, 'ph');
+          if(ph){
+            const key = (ph.getAttribute('type') || 'body') + ':' + (ph.getAttribute('idx') || '');
+            phMap[key] = c;
+            if(!phMap[ph.getAttribute('type') || 'body']) phMap[ph.getAttribute('type') || 'body'] = c;
+          } else {
+            bgShapes.push(c);
+          }
+        }
+      }
+      const res = { theme, clrMap, bgEl, phMap, bgShapes, rels };
+      masterCache.set(masterPath, res);
+      return res;
+    }
+
+    const layoutCache = new Map();
+    function loadLayout(layoutPath){
+      if(!layoutPath) return { master: loadMaster(null), bgEl: null, phMap: {}, bgShapes: [], rels: {} };
+      if(layoutCache.has(layoutPath)) return layoutCache.get(layoutPath);
+      const doc = pptxParseXml(entries.get(layoutPath));
+      const rels = pptxParseRels(entries, layoutPath);
+      let masterPath = null;
+      for(const r of Object.values(rels)){
+        if(/slideMaster$/i.test(r.type)){ masterPath = r.target; break; }
+      }
+      const master = loadMaster(masterPath);
+      const cSld = doc && pptxFindDesc(doc, 'cSld');
+      const bgEl = cSld && pptxFirstChild(cSld, 'bg');
+      const spTree = cSld && pptxFirstChild(cSld, 'spTree');
+      const phMap = {};
+      const bgShapes = [];
+      if(spTree){
+        for(let c = spTree.firstElementChild; c; c = c.nextElementSibling){
+          if(c.localName === 'nvGrpSpPr' || c.localName === 'grpSpPr') continue;
+          const ph = pptxFindDesc(c, 'ph');
+          if(ph){
+            const key = (ph.getAttribute('type') || 'body') + ':' + (ph.getAttribute('idx') || '');
+            phMap[key] = c;
+            if(!phMap[ph.getAttribute('type') || 'body']) phMap[ph.getAttribute('type') || 'body'] = c;
+          } else {
+            bgShapes.push(c);
+          }
+        }
+      }
+      const res = { master, bgEl, phMap, bgShapes, rels, showMasterSp: doc && doc.documentElement.getAttribute('showMasterSp') !== '0' };
+      layoutCache.set(layoutPath, res);
+      return res;
+    }
+
+    const slides = slidePaths.map((sPath, idx) => {
+      const doc = pptxParseXml(entries.get(sPath));
+      const rels = pptxParseRels(entries, sPath);
+      let layoutPath = null;
+      for(const r of Object.values(rels)){
+        if(/slideLayout$/i.test(r.type)){ layoutPath = r.target; break; }
+      }
+      const layout = loadLayout(layoutPath);
+      const cSld = doc && pptxFindDesc(doc, 'cSld');
+      const showMasterSp = doc ? (doc.documentElement.getAttribute('showMasterSp') !== '0') : true;
+      return { index: idx, path: sPath, doc, cSld, rels, layout, master: layout.master, showMasterSp };
+    });
+
+    return {
+      width,
+      height,
+      slides,
+      entries,
+      slideIndexByPath,
+      getMediaUrl,
+      cleanup(){ objectUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch(_) {} }); }
+    };
+  }
+
+  function pptxResolveLinkAction(hlinkEl, rels, slideIndexByPath){
+    if(!hlinkEl) return null;
+    const action = hlinkEl.getAttribute('action') || '';
+    const rId = pptxAttr(hlinkEl, 'id') || '';
+    const rel = rId && rels ? rels[rId] : null;
+    if(/ppaction:\/\/endshow/i.test(action)) return { kind: 'endshow' };
+    if(/ppaction:\/\/nextslide/i.test(action)) return { kind: 'next' };
+    if(/ppaction:\/\/previousslide/i.test(action)) return { kind: 'prev' };
+    if(/ppaction:\/\/firstslide/i.test(action)) return { kind: 'slide', index: 0 };
+    if(/ppaction:\/\/lastslide/i.test(action)) return { kind: 'last' };
+    if(/ppaction:\/\/hlinksldjump/i.test(action) && rel && rel.target){
+      const idx = slideIndexByPath[rel.target.toLowerCase()];
+      if(idx !== undefined) return { kind: 'slide', index: idx };
+    }
+    if(rel && rel.external && rel.target){
+      return { kind: 'url', url: rel.target };
+    }
+    if(rel && rel.target && slideIndexByPath[rel.target.toLowerCase()] !== undefined){
+      return { kind: 'slide', index: slideIndexByPath[rel.target.toLowerCase()] };
+    }
+    return null;
+  }
+
+  function renderPptxTxBody(txBody, ctx, defaultColor, defaultFontSizePt, slideNum){
+    const frag = document.createElement('div');
+    const bodyPr = pptxFirstChild(txBody, 'bodyPr');
+    const EMU = 9525;
+    const lIns = bodyPr && bodyPr.hasAttribute('lIns') ? parseInt(bodyPr.getAttribute('lIns'),10)/EMU : 9.6;
+    const rIns = bodyPr && bodyPr.hasAttribute('rIns') ? parseInt(bodyPr.getAttribute('rIns'),10)/EMU : 9.6;
+    const tIns = bodyPr && bodyPr.hasAttribute('tIns') ? parseInt(bodyPr.getAttribute('tIns'),10)/EMU : 4.8;
+    const bIns = bodyPr && bodyPr.hasAttribute('bIns') ? parseInt(bodyPr.getAttribute('bIns'),10)/EMU : 4.8;
+    const anchor = bodyPr ? (bodyPr.getAttribute('anchor') || 't') : 't';
+    const wrapNone = bodyPr && bodyPr.getAttribute('wrap') === 'none';
+
+    frag.style.cssText = 'width:100%;height:100%;display:flex;flex-direction:column;overflow:visible;' +
+      'padding:' + tIns.toFixed(1) + 'px ' + rIns.toFixed(1) + 'px ' + bIns.toFixed(1) + 'px ' + lIns.toFixed(1) + 'px;' +
+      'justify-content:' + (anchor === 'ctr' ? 'center' : anchor === 'b' ? 'flex-end' : 'flex-start') + ';';
+
+    const paras = pptxDirectChildren(txBody, 'p');
+    let autoNumCounter = 0;
+
+    paras.forEach((p, pIdx) => {
+      const pPr = pptxFirstChild(p, 'pPr');
+      const algn = pPr ? (pPr.getAttribute('algn') || '') : '';
+      const pEl = document.createElement('div');
+      pEl.style.margin = '0';
+      pEl.style.lineHeight = '1.22';
+      if(wrapNone) pEl.style.whiteSpace = 'nowrap';
+      if(algn === 'ctr') pEl.style.textAlign = 'center';
+      else if(algn === 'r') pEl.style.textAlign = 'right';
+      else if(algn === 'just') pEl.style.textAlign = 'justify';
+      else pEl.style.textAlign = 'left';
+
+      if(pPr){
+        const marL = pPr.getAttribute('marL');
+        const indent = pPr.getAttribute('indent');
+        if(marL) pEl.style.paddingLeft = (parseInt(marL,10) / EMU).toFixed(1) + 'px';
+        if(indent) pEl.style.textIndent = (parseInt(indent,10) / EMU).toFixed(1) + 'px';
+        const lnSpc = pptxFirstChild(pPr, 'lnSpc');
+        if(lnSpc){
+          const spcPct = pptxFirstChild(lnSpc, 'spcPct');
+          const spcPts = pptxFirstChild(lnSpc, 'spcPts');
+          if(spcPct) pEl.style.lineHeight = ((parseInt(spcPct.getAttribute('val') || '120000', 10) / 100000) * 1.05).toFixed(2);
+          else if(spcPts) pEl.style.lineHeight = ((parseInt(spcPts.getAttribute('val') || '1800', 10) / 100) * 1.3333).toFixed(1) + 'px';
+        }
+        const spcBef = pptxFirstChild(pPr, 'spcBef');
+        if(spcBef){
+          const pts = pptxFirstChild(spcBef, 'spcPts');
+          if(pts && pIdx > 0) pEl.style.marginTop = ((parseInt(pts.getAttribute('val') || '0', 10) / 100) * 1.3333).toFixed(1) + 'px';
+        }
+        const spcAft = pptxFirstChild(pPr, 'spcAft');
+        if(spcAft){
+          const pts = pptxFirstChild(spcAft, 'spcPts');
+          if(pts) pEl.style.marginBottom = ((parseInt(pts.getAttribute('val') || '0', 10) / 100) * 1.3333).toFixed(1) + 'px';
+        }
+      }
+
+      // Bullets
+      const buNone = pPr && pptxFirstChild(pPr, 'buNone');
+      const buChar = pPr && pptxFirstChild(pPr, 'buChar');
+      const buAuto = pPr && pptxFirstChild(pPr, 'buAutoNum');
+      let hasText = false;
+
+      const defRPr = pPr && pptxFirstChild(pPr, 'defRPr');
+      const runs = [];
+      for(let c = p.firstElementChild; c; c = c.nextElementSibling){
+        if(c.localName === 'r' || c.localName === 'fld' || c.localName === 'br') runs.push(c);
+      }
+
+      if(!buNone && (buChar || buAuto) && runs.length){
+        const bSpan = document.createElement('span');
+        bSpan.style.marginRight = '6px';
+        if(buChar){
+          bSpan.textContent = buChar.getAttribute('char') || '•';
+        } else {
+          autoNumCounter++;
+          bSpan.textContent = autoNumCounter + '.';
+        }
+        pEl.appendChild(bSpan);
+      } else if(!buAuto){
+        autoNumCounter = 0;
+      }
+
+      runs.forEach(node => {
+        if(node.localName === 'br'){
+          pEl.appendChild(document.createElement('br'));
+          return;
+        }
+        const tNode = pptxFirstChild(node, 't');
+        let txt = tNode ? (tNode.textContent || '') : '';
+        if(node.localName === 'fld' && node.getAttribute('type') === 'slidenum'){
+          txt = String(slideNum);
+        }
+        if(txt) hasText = true;
+        const rPr = pptxFirstChild(node, 'rPr') || defRPr;
+        const hlink = rPr && pptxFirstChild(rPr, 'hlinkClick');
+        const linkAct = hlink ? pptxResolveLinkAction(hlink, ctx.rels, ctx.slideIndexByPath) : null;
+
+        const span = document.createElement(linkAct ? 'a' : 'span');
+        span.textContent = txt;
+        const szAttr = (rPr && rPr.getAttribute('sz')) || (defRPr && defRPr.getAttribute('sz'));
+        const pt = szAttr ? (parseInt(szAttr, 10) / 100) : (defaultFontSizePt || 18);
+        span.style.fontSize = (pt * 1.3333).toFixed(2) + 'px';
+
+        if(rPr){
+          if(rPr.getAttribute('b') === '1') span.style.fontWeight = '700';
+          if(rPr.getAttribute('i') === '1') span.style.fontStyle = 'italic';
+          const u = rPr.getAttribute('u');
+          if(u && u !== 'none') span.style.textDecoration = 'underline';
+          const strike = rPr.getAttribute('strike');
+          if(strike && strike !== 'noStrike') span.style.textDecoration = (span.style.textDecoration ? span.style.textDecoration + ' ' : '') + 'line-through';
+          const lat = pptxFirstChild(rPr, 'latin') || pptxFirstChild(rPr, 'ea') || pptxFirstChild(rPr, 'cs');
+          let tf = lat ? lat.getAttribute('typeface') : '';
+          if(tf === '+mj-lt') span.style.fontFamily = ctx.theme.majorFont;
+          else if(tf === '+mn-lt') span.style.fontFamily = ctx.theme.minorFont;
+          else if(tf) span.style.fontFamily = '"' + tf + '", "Segoe UI", Arial, sans-serif';
+          else span.style.fontFamily = ctx.theme.minorFont;
+        } else {
+          span.style.fontFamily = ctx.theme.minorFont;
+        }
+
+        const rFill = rPr && pptxFirstChild(rPr, 'solidFill');
+        let col = rFill ? pptxResolveColor(rFill, ctx.theme, ctx.clrMap) : null;
+        if(!col && defRPr){
+          const dFill = pptxFirstChild(defRPr, 'solidFill');
+          if(dFill) col = pptxResolveColor(dFill, ctx.theme, ctx.clrMap);
+        }
+        if(!col && linkAct) col = '#' + (ctx.theme.colors.hlink || '0066CC');
+        span.style.color = col || defaultColor || '#111827';
+
+        if(linkAct){
+          span.className = 'pptx-run-link';
+          if(linkAct.kind === 'url'){
+            span.href = linkAct.url;
+            span.target = '_blank';
+            span.rel = 'noopener noreferrer';
+            span.title = 'Mở liên kết: ' + linkAct.url;
+          } else {
+            span.href = '#';
+            span.title = linkAct.kind === 'slide' ? ('Đi tới Slide ' + (linkAct.index + 1)) : 'Chuyển slide';
+            span.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if(ctx.onAction) ctx.onAction(linkAct);
+            });
+          }
+        }
+        pEl.appendChild(span);
+      });
+
+      if(!hasText && !runs.length){
+        const endRPr = pptxFirstChild(p, 'endParaRPr');
+        const sz = endRPr && endRPr.getAttribute('sz') ? (parseInt(endRPr.getAttribute('sz'),10)/100)*1.3333 : 10;
+        pEl.style.minHeight = Math.max(4, sz * 0.5).toFixed(1) + 'px';
+      }
+      frag.appendChild(pEl);
+    });
+    return frag;
+  }
+
+  function renderPptxElement(node, ctx, slideNum){
+    const tag = node.localName;
+    const EMU = 9525;
+
+    // Group shape (<p:grpSp>)
+    if(tag === 'grpSp'){
+      const grpSpPr = pptxFirstChild(node, 'grpSpPr');
+      const xf = pptxReadXfrm(grpSpPr);
+      if(!xf || (!xf.cx && !xf.cy)) return null;
+      const gDiv = document.createElement('div');
+      gDiv.className = 'pptx-el';
+      gDiv.style.left = (xf.x / EMU).toFixed(2) + 'px';
+      gDiv.style.top = (xf.y / EMU).toFixed(2) + 'px';
+      gDiv.style.width = (xf.cx / EMU).toFixed(2) + 'px';
+      gDiv.style.height = (xf.cy / EMU).toFixed(2) + 'px';
+      const inner = document.createElement('div');
+      inner.style.position = 'relative';
+      const sx = xf.chCx ? (xf.cx / xf.chCx) : 1;
+      const sy = xf.chCy ? (xf.cy / xf.chCy) : 1;
+      inner.style.transformOrigin = 'top left';
+      inner.style.transform = 'scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ') translate(' + (-xf.chX / EMU).toFixed(2) + 'px,' + (-xf.chY / EMU).toFixed(2) + 'px)';
+      for(let c = node.firstElementChild; c; c = c.nextElementSibling){
+        if(c.localName === 'nvGrpSpPr' || c.localName === 'grpSpPr') continue;
+        const chEl = renderPptxElement(c, ctx, slideNum);
+        if(chEl) inner.appendChild(chEl);
+      }
+      gDiv.appendChild(inner);
+      return gDiv;
+    }
+
+    // Picture (<p:pic>) — including Audio/Video media triggers!
+    if(tag === 'pic'){
+      const nvPicPr = pptxFirstChild(node, 'nvPicPr');
+      const cNvPr = nvPicPr && pptxFirstChild(nvPicPr, 'cNvPr');
+      const nvPr = nvPicPr && pptxFirstChild(nvPicPr, 'nvPr');
+      const spPr = pptxFirstChild(node, 'spPr');
+      const blipFill = pptxFirstChild(node, 'blipFill');
+      const xf = pptxReadXfrm(spPr);
+      if(!xf) return null;
+
+      const wPx = xf.cx / EMU, hPx = xf.cy / EMU;
+      const box = document.createElement('div');
+      box.className = 'pptx-el';
+      box.style.left = (xf.x / EMU).toFixed(2) + 'px';
+      box.style.top = (xf.y / EMU).toFixed(2) + 'px';
+      box.style.width = wPx.toFixed(2) + 'px';
+      box.style.height = hPx.toFixed(2) + 'px';
+      box.style.overflow = 'hidden';
+
+      const prstGeom = spPr && pptxFirstChild(spPr, 'prstGeom');
+      const prst = prstGeom ? (prstGeom.getAttribute('prst') || 'rect') : 'rect';
+      if(prst === 'ellipse') box.style.borderRadius = '50%';
+      else if(prst === 'roundRect'){
+        const gd = pptxFindDesc(prstGeom, 'gd');
+        const adj = gd && gd.getAttribute('fmla') ? parseInt(gd.getAttribute('fmla').replace(/\D+/g,''),10) : 16667;
+        box.style.borderRadius = ((adj / 100000) * Math.min(wPx, hPx)).toFixed(1) + 'px';
+      }
+
+      const ln = spPr && pptxFirstChild(spPr, 'ln');
+      if(ln && !pptxFirstChild(ln, 'noFill')){
+        const lw = Math.max(1, parseInt(ln.getAttribute('w') || '12700', 10) / EMU);
+        const lc = pptxResolveColor(pptxFirstChild(ln, 'solidFill'), ctx.theme, ctx.clrMap);
+        if(lc) box.style.border = lw.toFixed(1) + 'px solid ' + lc;
+      }
+      const shdw = pptxShadowCss(spPr, ctx.theme, ctx.clrMap, false);
+      if(shdw) box.style.boxShadow = shdw;
+
+      const transforms = [];
+      if(xf.rot) transforms.push('rotate(' + xf.rot.toFixed(2) + 'deg)');
+      if(xf.flipH) transforms.push('scaleX(-1)');
+      if(xf.flipV) transforms.push('scaleY(-1)');
+      if(transforms.length) box.style.transform = transforms.join(' ');
+
+      const blip = blipFill && pptxFirstChild(blipFill, 'blip');
+      const rId = blip ? (pptxAttr(blip, 'embed') || pptxAttr(blip, 'link')) : null;
+      const rel = rId && ctx.rels ? ctx.rels[rId] : null;
+      if(rel && !rel.external){
+        const imgUrl = ctx.getMediaUrl(rel.target);
+        if(imgUrl){
+          const img = document.createElement('img');
+          img.src = imgUrl;
+          img.alt = (cNvPr && (cNvPr.getAttribute('descr') || cNvPr.getAttribute('name'))) || 'Slide image';
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;';
+          box.appendChild(img);
+        }
+      }
+
+      // Check embedded audio/media on this picture (e.g., Claps Cheers.WAV on Slide 3)
+      let mediaTarget = null;
+      if(nvPr){
+        const mediaEl = pptxFindDesc(nvPr, 'media') || pptxFindDesc(nvPr, 'audioFile') || pptxFindDesc(nvPr, 'wavAudioFile') || pptxFindDesc(nvPr, 'videoFile');
+        if(mediaEl){
+          const mId = pptxAttr(mediaEl, 'embed') || pptxAttr(mediaEl, 'link');
+          if(mId && ctx.rels && ctx.rels[mId] && !ctx.rels[mId].external){
+            mediaTarget = ctx.rels[mId].target;
+          }
+        }
+      }
+      if(mediaTarget){
+        const audioUrl = ctx.getMediaUrl(mediaTarget);
+        if(audioUrl){
+          box.classList.add('pptx-audio-btn');
+          box.style.overflow = 'visible';
+          box.title = '🔊 Bấm để phát / dừng âm thanh: ' + ((cNvPr && cNvPr.getAttribute('name')) || mediaTarget.split('/').pop());
+          const badge = document.createElement('span');
+          badge.className = 'pptx-audio-badge';
+          badge.textContent = '▶';
+          box.appendChild(badge);
+          box.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if(ctx.onToggleAudio) ctx.onToggleAudio(audioUrl, box, badge);
+          });
+        }
+      } else {
+        const hlink = cNvPr && pptxFirstChild(cNvPr, 'hlinkClick');
+        const linkAct = hlink ? pptxResolveLinkAction(hlink, ctx.rels, ctx.slideIndexByPath) : null;
+        if(linkAct){
+          box.classList.add('pptx-shape-link');
+          box.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if(ctx.onAction) ctx.onAction(linkAct);
+          });
+        }
+      }
+      return box;
+    }
+
+    // GraphicFrame (<p:graphicFrame>) — Tables & Charts!
+    if(tag === 'graphicFrame'){
+      const xf = pptxReadXfrm(node);
+      if(!xf) return null;
+      const wPx = xf.cx / EMU, hPx = xf.cy / EMU;
+      const box = document.createElement('div');
+      box.className = 'pptx-el';
+      box.style.left = (xf.x / EMU).toFixed(2) + 'px';
+      box.style.top = (xf.y / EMU).toFixed(2) + 'px';
+      box.style.width = wPx.toFixed(2) + 'px';
+      box.style.height = hPx.toFixed(2) + 'px';
+
+      // Table (<a:tbl>)
+      const tbl = pptxFindDesc(node, 'tbl');
+      if(tbl){
+        const grid = pptxFirstChild(tbl, 'tblGrid');
+        const colWidths = grid ? pptxDirectChildren(grid, 'gridCol').map(c => parseInt(c.getAttribute('w') || '0', 10) / EMU) : [];
+        const totalColW = colWidths.reduce((a,b) => a + b, 0) || wPx;
+        const table = document.createElement('table');
+        table.className = 'pptx-table';
+        const colgroup = document.createElement('colgroup');
+        colWidths.forEach(cw => {
+          const col = document.createElement('col');
+          col.style.width = ((cw / totalColW) * 100).toFixed(2) + '%';
+          colgroup.appendChild(col);
+        });
+        table.appendChild(colgroup);
+
+        const tbody = document.createElement('tbody');
+        const rows = pptxDirectChildren(tbl, 'tr');
+        rows.forEach((tr, rIdx) => {
+          const trEl = document.createElement('tr');
+          const rh = parseInt(tr.getAttribute('h') || '0', 10);
+          if(rh > 0) trEl.style.height = (rh / EMU).toFixed(1) + 'px';
+          pptxDirectChildren(tr, 'tc').forEach(tc => {
+            if(tc.getAttribute('hMerge') === '1' || tc.getAttribute('vMerge') === '1') return;
+            const td = document.createElement('td');
+            const rs = parseInt(tc.getAttribute('rowSpan') || '1', 10);
+            const gs = parseInt(tc.getAttribute('gridSpan') || '1', 10);
+            if(rs > 1) td.rowSpan = rs;
+            if(gs > 1) td.colSpan = gs;
+
+            const tcPr = pptxFirstChild(tc, 'tcPr');
+            const fillObj = pptxResolveFill(tcPr, ctx.theme, ctx.clrMap, ctx.rels, ctx.getMediaUrl);
+            if(fillObj && fillObj.css){
+              td.style.background = fillObj.css;
+            } else {
+              td.style.background = rIdx === 0 ? '#2C3E50' : (rIdx % 2 === 1 ? '#F8FAFC' : '#FFFFFF');
+            }
+            td.style.border = '1px solid #cbd5e1';
+            if(tcPr){
+              const sides = { lnL:'borderLeft', lnR:'borderRight', lnT:'borderTop', lnB:'borderBottom' };
+              Object.keys(sides).forEach(sk => {
+                const lnEl = pptxFirstChild(tcPr, sk);
+                if(lnEl){
+                  if(pptxFirstChild(lnEl, 'noFill')){ td.style[sides[sk]] = 'none'; }
+                  else {
+                    const lw = Math.max(0.8, parseInt(lnEl.getAttribute('w') || '12700', 10) / EMU);
+                    const lc = pptxResolveColor(pptxFirstChild(lnEl, 'solidFill'), ctx.theme, ctx.clrMap);
+                    if(lc) td.style[sides[sk]] = lw.toFixed(1) + 'px solid ' + lc;
+                  }
+                }
+              });
+              const anc = tcPr.getAttribute('anchor');
+              td.style.verticalAlign = anc === 't' ? 'top' : anc === 'b' ? 'bottom' : 'middle';
+            } else {
+              td.style.verticalAlign = 'middle';
+            }
+            const txBody = pptxFirstChild(tc, 'txBody');
+            if(txBody){
+              td.appendChild(renderPptxTxBody(txBody, ctx, rIdx === 0 ? '#FFFFFF' : '#111827', 11, slideNum));
+            }
+            trEl.appendChild(td);
+          });
+          tbody.appendChild(trEl);
+        });
+        table.appendChild(tbody);
+        box.appendChild(table);
+        return box;
+      }
+
+      // Chart (<c:chart>)
+      const chartRef = pptxFindDesc(node, 'chart');
+      if(chartRef){
+        const rId = pptxAttr(chartRef, 'id');
+        const rel = rId && ctx.rels ? ctx.rels[rId] : null;
+        if(rel && rel.target){
+          const chart = pptxParseChart(ctx.entries, rel.target, ctx.theme, ctx.clrMap);
+          if(chart){
+            box.innerHTML = renderPptxChartSvg(chart, wPx, hPx);
+            box.style.boxShadow = '0 2px 10px rgba(15,23,42,.10)';
+            box.style.borderRadius = '4px';
+            box.style.overflow = 'hidden';
+            return box;
+          }
+        }
+      }
+      return null;
+    }
+
+    // Shape / Connector (<p:sp>, <p:cxnSp>)
+    if(tag === 'sp' || tag === 'cxnSp'){
+      const nvSpPr = pptxFirstChild(node, 'nvSpPr') || pptxFirstChild(node, 'nvCxnSpPr');
+      const cNvPr = nvSpPr && pptxFirstChild(nvSpPr, 'cNvPr');
+      const cNvSpPr = nvSpPr && pptxFirstChild(nvSpPr, 'cNvSpPr');
+      const nvPr = nvSpPr && pptxFirstChild(nvSpPr, 'nvPr');
+      const ph = nvPr && pptxFirstChild(nvPr, 'ph');
+      const spPr = pptxFirstChild(node, 'spPr');
+      const txBody = pptxFirstChild(node, 'txBody');
+      const isTxBox = !!(cNvSpPr && cNvSpPr.getAttribute('txBox') === '1');
+
+      // Inherit geometry from layout/master placeholder if slide shape has no xfrm
+      let xf = pptxReadXfrm(spPr);
+      if(!xf && ph){
+        const pKey = (ph.getAttribute('type') || 'body') + ':' + (ph.getAttribute('idx') || '');
+        const pType = ph.getAttribute('type') || 'body';
+        const refSp = (ctx.layout && (ctx.layout.phMap[pKey] || ctx.layout.phMap[pType])) ||
+                      (ctx.master && (ctx.master.phMap[pKey] || ctx.master.phMap[pType]));
+        if(refSp) xf = pptxReadXfrm(pptxFirstChild(refSp, 'spPr'));
+      }
+      if(!xf) return null;
+
+      const wPx = xf.cx / EMU, hPx = xf.cy / EMU;
+      const prstGeom = spPr && pptxFirstChild(spPr, 'prstGeom');
+      const prst = prstGeom ? (prstGeom.getAttribute('prst') || 'rect') : 'rect';
+
+      const box = document.createElement('div');
+      box.className = 'pptx-el';
+      box.style.left = (xf.x / EMU).toFixed(2) + 'px';
+      box.style.top = (xf.y / EMU).toFixed(2) + 'px';
+      box.style.width = Math.max(1, wPx).toFixed(2) + 'px';
+      box.style.height = Math.max(1, hPx).toFixed(2) + 'px';
+
+      const transforms = [];
+      if(xf.rot) transforms.push('rotate(' + xf.rot.toFixed(2) + 'deg)');
+      if(xf.flipH) transforms.push('scaleX(-1)');
+      if(xf.flipV) transforms.push('scaleY(-1)');
+      if(transforms.length) box.style.transform = transforms.join(' ');
+
+      // Line / connector
+      if(tag === 'cxnSp' || prst === 'line' || prst === 'straightConnector1'){
+        const ln = spPr && pptxFirstChild(spPr, 'ln');
+        const lw = ln ? Math.max(1, parseInt(ln.getAttribute('w') || '12700', 10) / EMU) : 1.5;
+        const lc = (ln && pptxResolveColor(pptxFirstChild(ln, 'solidFill'), ctx.theme, ctx.clrMap)) || '#334155';
+        const svgW = Math.max(2, wPx), svgH = Math.max(2, hPx);
+        box.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 '+svgW+' '+svgH+'" style="overflow:visible;display:block;"><line x1="0" y1="'+(hPx<2?svgH/2:0)+'" x2="'+svgW+'" y2="'+(hPx<2?svgH/2:svgH)+'" stroke="'+lc+'" stroke-width="'+lw.toFixed(1)+'"/></svg>';
+        return box;
+      }
+
+      // Fill
+      const fillObj = pptxResolveFill(spPr, ctx.theme, ctx.clrMap, ctx.rels, ctx.getMediaUrl);
+      if(fillObj && fillObj.type !== 'none' && fillObj.css){
+        box.style.background = fillObj.css;
+      } else if(!fillObj && !isTxBox && !ph){
+        const styleEl = pptxFirstChild(node, 'style');
+        const fillRef = styleEl && pptxFirstChild(styleEl, 'fillRef');
+        if(fillRef && fillRef.getAttribute('idx') !== '0'){
+          const fc = pptxResolveColor(fillRef, ctx.theme, ctx.clrMap);
+          if(fc) box.style.background = fc;
+        }
+      }
+
+      // Border
+      const ln = spPr && pptxFirstChild(spPr, 'ln');
+      if(ln && !pptxFirstChild(ln, 'noFill')){
+        const lw = Math.max(1, parseInt(ln.getAttribute('w') || '12700', 10) / EMU);
+        const lc = pptxResolveColor(pptxFirstChild(ln, 'solidFill'), ctx.theme, ctx.clrMap);
+        const dash = pptxFirstChild(ln, 'prstDash');
+        const dVal = dash ? (dash.getAttribute('val') || 'solid') : 'solid';
+        const bStyle = /dot/i.test(dVal) ? 'dotted' : /dash/i.test(dVal) ? 'dashed' : 'solid';
+        if(lc) box.style.border = lw.toFixed(1) + 'px ' + bStyle + ' ' + lc;
+      }
+
+      // Preset geometry styling
+      if(prst === 'ellipse'){
+        box.style.borderRadius = '50%';
+      } else if(prst === 'roundRect'){
+        const gd = pptxFindDesc(prstGeom, 'gd');
+        let adj = 16667;
+        if(gd && gd.getAttribute('fmla')){
+          const m = gd.getAttribute('fmla').match(/(\d+)/);
+          if(m) adj = parseInt(m[1], 10);
+        }
+        box.style.borderRadius = ((adj / 100000) * Math.min(wPx, hPx)).toFixed(1) + 'px';
+      } else if(prst === 'triangle'){
+        box.style.clipPath = 'polygon(50% 0%, 0% 100%, 100% 100%)';
+      } else if(prst === 'diamond'){
+        box.style.clipPath = 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+      } else if(prst === 'rightArrow'){
+        box.style.clipPath = 'polygon(0% 25%, 65% 25%, 65% 0%, 100% 50%, 65% 100%, 65% 75%, 0% 75%)';
+      } else if(prst === 'leftArrow'){
+        box.style.clipPath = 'polygon(35% 0%, 35% 25%, 100% 25%, 100% 75%, 35% 75%, 35% 100%, 0% 50%)';
+      } else if(prst === 'chevron' || prst === 'homePlate'){
+        box.style.clipPath = 'polygon(0% 0%, 82% 0%, 100% 50%, 82% 100%, 0% 100%)';
+      }
+
+      const shdw = pptxShadowCss(spPr, ctx.theme, ctx.clrMap, !!box.style.clipPath);
+      if(shdw){
+        if(box.style.clipPath) box.style.filter = shdw;
+        else box.style.boxShadow = shdw;
+      }
+
+      // Text body
+      if(txBody){
+        const hasAnyText = pptxFindAllDesc(txBody, 't').some(t => (t.textContent || '').length > 0);
+        if(hasAnyText){
+          box.appendChild(renderPptxTxBody(txBody, ctx, '#111827', ph && ph.getAttribute('type') === 'title' ? 32 : 18, slideNum));
+        }
+      }
+
+      // Shape-level hyperlink / action button (e.g. "Kết thúc", "Nội dung")
+      const hlink = cNvPr && pptxFirstChild(cNvPr, 'hlinkClick');
+      const linkAct = hlink ? pptxResolveLinkAction(hlink, ctx.rels, ctx.slideIndexByPath) : null;
+      if(linkAct){
+        box.classList.add('pptx-shape-link');
+        box.title = linkAct.kind === 'slide' ? ('Chuyển tới Slide ' + (linkAct.index + 1))
+          : linkAct.kind === 'endshow' ? 'Kết thúc trình chiếu'
+          : linkAct.kind === 'url' ? ('Mở liên kết: ' + linkAct.url) : 'Chuyển slide';
+        box.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if(ctx.onAction) ctx.onAction(linkAct);
+        });
+      }
+      return box;
+    }
+    return null;
+  }
+
+  function renderPptxSlideCanvas(deck, slideIdx, onAction, onToggleAudio){
+    const slide = deck.slides[slideIdx];
+    const canvas = document.createElement('div');
+    canvas.className = 'pptx-slide-canvas';
+    canvas.style.width = deck.width + 'px';
+    canvas.style.height = deck.height + 'px';
+    canvas.style.background = '#FFFFFF';
+
+    const theme = slide.master.theme;
+    const clrMap = slide.master.clrMap;
+
+    // Resolve background: slide -> layout -> master
+    function applyBg(bgEl, rels){
+      if(!bgEl) return false;
+      const bgPr = pptxFirstChild(bgEl, 'bgPr');
+      if(bgPr){
+        const fill = pptxResolveFill(bgPr, theme, clrMap, rels, deck.getMediaUrl);
+        if(fill && fill.css){ canvas.style.background = fill.css; return true; }
+      }
+      const bgRef = pptxFirstChild(bgEl, 'bgRef');
+      if(bgRef){
+        const col = pptxResolveColor(bgRef, theme, clrMap);
+        if(col){ canvas.style.background = col; return true; }
+      }
+      return false;
+    }
+    const slideBg = slide.cSld && pptxFirstChild(slide.cSld, 'bg');
+    if(!applyBg(slideBg, slide.rels)){
+      if(!applyBg(slide.layout.bgEl, slide.layout.rels)){
+        applyBg(slide.master.bgEl, slide.master.rels);
+      }
+    }
+
+    const baseCtx = {
+      theme, clrMap,
+      entries: deck.entries,
+      slideIndexByPath: deck.slideIndexByPath,
+      getMediaUrl: deck.getMediaUrl,
+      layout: slide.layout,
+      master: slide.master,
+      onAction,
+      onToggleAudio
+    };
+
+    // Decorative non-placeholder shapes from master & layout
+    if(slide.showMasterSp){
+      if(slide.layout.showMasterSp !== false){
+        slide.master.bgShapes.forEach(sp => {
+          const el = renderPptxElement(sp, { ...baseCtx, rels: slide.master.rels }, slideIdx + 1);
+          if(el) canvas.appendChild(el);
+        });
+      }
+      slide.layout.bgShapes.forEach(sp => {
+        const el = renderPptxElement(sp, { ...baseCtx, rels: slide.layout.rels }, slideIdx + 1);
+        if(el) canvas.appendChild(el);
+      });
+    }
+
+    // Slide elements
+    const spTree = slide.cSld && pptxFirstChild(slide.cSld, 'spTree');
+    if(spTree){
+      const slideCtx = { ...baseCtx, rels: slide.rels };
+      for(let c = spTree.firstElementChild; c; c = c.nextElementSibling){
+        if(c.localName === 'nvGrpSpPr' || c.localName === 'grpSpPr') continue;
+        const el = renderPptxElement(c, slideCtx, slideIdx + 1);
+        if(el) canvas.appendChild(el);
+      }
+    }
+    return canvas;
+  }
+
+  function updatePptxScale(wrap){
+    if(!wrap || !wrap._pptxDeck) return;
+    const deck = wrap._pptxDeck;
+    const stage = wrap.querySelector('.pptx-stage-outer');
+    if(!stage) return;
+    if(wrap.dataset.viewMode === 'grid'){
+      stage.querySelectorAll('.pptx-grid-item').forEach(item => {
+        const shell = item.querySelector('.pptx-slide-shell');
+        const cvs = shell && shell.querySelector('.pptx-slide-canvas');
+        if(!shell || !cvs) return;
+        const availW = Math.max(220, item.clientWidth - 4);
+        const s = availW / deck.width;
+        shell.style.width = Math.round(deck.width * s) + 'px';
+        shell.style.height = Math.round(deck.height * s) + 'px';
+        cvs.style.transform = 'scale(' + s.toFixed(4) + ')';
+      });
+      return;
+    }
+    const shell = stage.querySelector('.pptx-slide-shell');
+    const cvs = shell && shell.querySelector('.pptx-slide-canvas');
+    if(!shell || !cvs) return;
+    const isFull = wrap.classList.contains('pptx-fullscreen');
+    const padX = isFull ? 48 : 36;
+    const availW = Math.max(240, stage.clientWidth - padX);
+    let fitScale = availW / deck.width;
+    if(isFull){
+      const availH = Math.max(200, stage.clientHeight - 28);
+      fitScale = Math.min(fitScale, availH / deck.height);
+    } else {
+      const maxH = Math.max(360, window.innerHeight * 0.68);
+      fitScale = Math.min(fitScale, maxH / deck.height, 1.15);
+    }
+    const zMode = wrap.dataset.zoomMode || 'fit';
+    const manualZ = parseFloat(wrap.dataset.zoom || '1');
+    const s = zMode === 'fit' ? fitScale : Math.max(0.35, Math.min(2.2, fitScale * manualZ));
+    shell.style.width = Math.round(deck.width * s) + 'px';
+    shell.style.height = Math.round(deck.height * s) + 'px';
+    cvs.style.transform = 'scale(' + s.toFixed(4) + ')';
+    const zLabel = wrap.querySelector('[data-pptx-zoom-label]');
+    if(zLabel) zLabel.textContent = Math.round(s * 100) + '%';
+  }
+
+  async function renderPptxViewerInto(container, u8, fileName, wsKey){
+    if(!container) return null;
+    const wrap = document.createElement('div');
+    wrap.className = 'pptx-viewer-wrap';
+    wrap.dataset.wsKey = wsKey || '';
+    wrap.dataset.viewMode = 'slide';
+    wrap.dataset.zoomMode = 'fit';
+    wrap.dataset.zoom = '1';
+    wrap._pptxBytes = u8;
+    wrap._pptxName = fileName || 'Bai-trinh-chieu.pptx';
+
+    wrap.innerHTML =
+      '<div class="pptx-header">' +
+        '<div class="pptx-meta">' +
+          '<span class="pptx-badge">POWERPOINT (.PPTX)</span>' +
+          '<span class="pptx-filename">' + dvEsc(wrap._pptxName) + '</span>' +
+          '<span class="pptx-sub" data-pptx-meta>Đang phân tích slide…</span>' +
+        '</div>' +
+        '<div class="pptx-actions">' +
+          '<button type="button" class="pptx-btn" data-pptx-act="open-local" title="Mở tệp PowerPoint khác từ máy tính">📂 Mở file PPTX khác…</button>' +
+          '<button type="button" class="pptx-btn" data-pptx-act="toggle-grid" title="Xem lưới tất cả các slide">⊞ Tất cả slide</button>' +
+          '<button type="button" class="pptx-btn primary" data-pptx-act="fullscreen" title="Trình chiếu toàn màn hình">⛶ Trình chiếu</button>' +
+          '<button type="button" class="pptx-btn" data-pptx-act="download" title="Tải xuống tệp PowerPoint gốc">⬇ Tải .pptx</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pptx-toolbar">' +
+        '<div class="pptx-nav-group">' +
+          '<button type="button" class="pptx-tbtn" data-pptx-act="prev">◀ Slide trước</button>' +
+          '<span class="pptx-page-ind" data-pptx-ind>Slide 1 / 1</span>' +
+          '<button type="button" class="pptx-tbtn" data-pptx-act="next">Slide sau ▶</button>' +
+        '</div>' +
+        '<div class="pptx-nav-group">' +
+          '<button type="button" class="pptx-tbtn" data-pptx-act="zoom-out" title="Thu nhỏ">−</button>' +
+          '<button type="button" class="pptx-tbtn" data-pptx-act="zoom-fit" title="Vừa khung"><span data-pptx-zoom-label>100%</span></button>' +
+          '<button type="button" class="pptx-tbtn" data-pptx-act="zoom-in" title="Phóng to">+</button>' +
+          '<button type="button" class="pptx-tbtn" data-pptx-act="toggle-thumbs" title="Ẩn/hiện thanh slide thu nhỏ">🎞 Thanh slide</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pptx-stage-outer"><div class="dv-msg" style="color:#cbd5e1;">⏳ Đang đọc và dựng bài trình chiếu PowerPoint…</div></div>' +
+      '<div class="pptx-thumbs"></div>';
+
+    container.appendChild(wrap);
+
+    let activeAudio = null;
+    let activeAudioBtn = null;
+    let activeAudioBadge = null;
+
+    function stopAudio(){
+      if(activeAudio){
+        try { activeAudio.pause(); activeAudio.currentTime = 0; } catch(_) {}
+        activeAudio = null;
+      }
+      if(activeAudioBtn) activeAudioBtn.classList.remove('playing');
+      if(activeAudioBadge) activeAudioBadge.textContent = '▶';
+      activeAudioBtn = null;
+      activeAudioBadge = null;
+    }
+
+    function handleToggleAudio(url, btn, badge){
+      if(activeAudio && activeAudioBtn === btn){
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      const aud = new Audio(url);
+      activeAudio = aud;
+      activeAudioBtn = btn;
+      activeAudioBadge = badge;
+      btn.classList.add('playing');
+      badge.textContent = '❚❚';
+      aud.onended = () => stopAudio();
+      aud.onerror = () => { stopAudio(); showWvToast('⚠️ Trình duyệt không phát được định dạng âm thanh này.', true); };
+      aud.play().catch(() => { stopAudio(); showWvToast('⚠️ Hãy bấm lại biểu tượng loa để phát âm thanh.', true); });
+    }
+
+    let curSlide = 0;
+
+    function handleSlideAction(act){
+      const deck = wrap._pptxDeck;
+      if(!deck || !act) return;
+      if(act.kind === 'slide'){
+        goToSlide(act.index);
+      } else if(act.kind === 'next'){
+        goToSlide(curSlide + 1);
+      } else if(act.kind === 'prev'){
+        goToSlide(curSlide - 1);
+      } else if(act.kind === 'last'){
+        goToSlide(deck.slides.length - 1);
+      } else if(act.kind === 'endshow'){
+        stopAudio();
+        if(wrap.classList.contains('pptx-fullscreen')){
+          wrap.classList.remove('pptx-fullscreen');
+          document.body.classList.remove('dv-lock');
+          const fb = wrap.querySelector('[data-pptx-act="fullscreen"]');
+          if(fb) fb.innerHTML = '⛶ Trình chiếu';
+          setTimeout(() => updatePptxScale(wrap), 50);
+        }
+        showWvToast('⏹ Đã kết thúc trình chiếu.');
+      } else if(act.kind === 'url' && act.url){
+        window.open(act.url, '_blank', 'noopener');
+      }
+    }
+
+    function renderCurrentView(){
+      const deck = wrap._pptxDeck;
+      if(!deck) return;
+      stopAudio();
+      const stage = wrap.querySelector('.pptx-stage-outer');
+      const total = deck.slides.length;
+      const ind = wrap.querySelector('[data-pptx-ind]');
+      if(ind) ind.textContent = 'Slide ' + (curSlide + 1) + ' / ' + total;
+      const prevBtn = wrap.querySelector('[data-pptx-act="prev"]');
+      const nextBtn = wrap.querySelector('[data-pptx-act="next"]');
+      if(prevBtn) prevBtn.disabled = curSlide <= 0;
+      if(nextBtn) nextBtn.disabled = curSlide >= total - 1;
+
+      wrap.querySelectorAll('.pptx-thumb').forEach((th, idx) => {
+        th.classList.toggle('active', idx === curSlide);
+        if(idx === curSlide) th.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      });
+
+      if(wrap.dataset.viewMode === 'grid'){
+        stage.classList.add('grid-mode');
+        stage.innerHTML = '';
+        deck.slides.forEach((_, idx) => {
+          const item = document.createElement('div');
+          item.className = 'pptx-grid-item';
+          const shell = document.createElement('div');
+          shell.className = 'pptx-slide-shell';
+          shell.appendChild(renderPptxSlideCanvas(deck, idx, handleSlideAction, handleToggleAudio));
+          const lbl = document.createElement('div');
+          lbl.className = 'pptx-grid-label';
+          lbl.textContent = 'Slide ' + (idx + 1) + ' / ' + total;
+          item.appendChild(shell);
+          item.appendChild(lbl);
+          item.addEventListener('click', () => {
+            wrap.dataset.viewMode = 'slide';
+            const gb = wrap.querySelector('[data-pptx-act="toggle-grid"]');
+            if(gb) gb.classList.remove('active');
+            curSlide = idx;
+            renderCurrentView();
+          });
+          stage.appendChild(item);
+        });
+        requestAnimationFrame(() => updatePptxScale(wrap));
+        return;
+      }
+
+      stage.classList.remove('grid-mode');
+      stage.innerHTML = '';
+      const pArr = document.createElement('button');
+      pArr.type = 'button';
+      pArr.className = 'pptx-side-arrow prev';
+      pArr.innerHTML = '‹';
+      pArr.title = 'Slide trước (←)';
+      pArr.disabled = curSlide <= 0;
+      pArr.onclick = () => goToSlide(curSlide - 1);
+
+      const nArr = document.createElement('button');
+      nArr.type = 'button';
+      nArr.className = 'pptx-side-arrow next';
+      nArr.innerHTML = '›';
+      nArr.title = 'Slide tiếp theo (→)';
+      nArr.disabled = curSlide >= total - 1;
+      nArr.onclick = () => goToSlide(curSlide + 1);
+
+      const shell = document.createElement('div');
+      shell.className = 'pptx-slide-shell';
+      shell.appendChild(renderPptxSlideCanvas(deck, curSlide, handleSlideAction, handleToggleAudio));
+
+      stage.appendChild(pArr);
+      stage.appendChild(shell);
+      stage.appendChild(nArr);
+      requestAnimationFrame(() => updatePptxScale(wrap));
+    }
+
+    function goToSlide(idx){
+      const deck = wrap._pptxDeck;
+      if(!deck) return;
+      const clamped = Math.max(0, Math.min(deck.slides.length - 1, idx));
+      curSlide = clamped;
+      wrap._pptxCurSlide = curSlide;
+      if(wrap.dataset.viewMode === 'grid'){
+        wrap.dataset.viewMode = 'slide';
+        const gb = wrap.querySelector('[data-pptx-act="toggle-grid"]');
+        if(gb) gb.classList.remove('active');
+      }
+      renderCurrentView();
+    }
+    wrap._pptxGoTo = goToSlide;
+
+    function buildThumbs(){
+      const deck = wrap._pptxDeck;
+      const strip = wrap.querySelector('.pptx-thumbs');
+      if(!deck || !strip) return;
+      strip.innerHTML = '';
+      const thumbW = 124;
+      const s = thumbW / deck.width;
+      const thumbH = Math.round(deck.height * s);
+      deck.slides.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pptx-thumb' + (idx === curSlide ? ' active' : '');
+        const box = document.createElement('div');
+        box.className = 'pptx-thumb-box';
+        box.style.width = thumbW + 'px';
+        box.style.height = thumbH + 'px';
+        const cvs = renderPptxSlideCanvas(deck, idx, null, null);
+        cvs.style.transform = 'scale(' + s.toFixed(4) + ')';
+        box.appendChild(cvs);
+        const num = document.createElement('span');
+        num.className = 'pptx-thumb-num';
+        num.textContent = 'Slide ' + (idx + 1);
+        btn.appendChild(box);
+        btn.appendChild(num);
+        btn.onclick = () => goToSlide(idx);
+        strip.appendChild(btn);
+      });
+    }
+
+    async function loadPptxBytes(bytes, name){
+      stopAudio();
+      if(wrap._pptxDeck && wrap._pptxDeck.cleanup) wrap._pptxDeck.cleanup();
+      wrap._pptxBytes = bytes;
+      wrap._pptxName = name || 'Bai-trinh-chieu.pptx';
+      const fnEl = wrap.querySelector('.pptx-filename');
+      if(fnEl) fnEl.textContent = wrap._pptxName;
+      try {
+        const deck = await parsePptxNative(bytes);
+        wrap._pptxDeck = deck;
+        curSlide = 0;
+        wrap._pptxCurSlide = 0;
+        const kb = Math.max(1, Math.round(bytes.byteLength / 1024));
+        const sizeTxt = kb >= 1024 ? ((kb / 1024).toFixed(1) + ' MB') : (kb + ' KB');
+        const ratio = Math.abs(deck.width / deck.height - 16/9) < 0.08 ? '16:9' : (Math.abs(deck.width / deck.height - 4/3) < 0.08 ? '4:3' : (deck.width + '×' + deck.height));
+        const metaEl = wrap.querySelector('[data-pptx-meta]');
+        if(metaEl) metaEl.textContent = deck.slides.length + ' slide · Tỉ lệ ' + ratio + ' · ' + sizeTxt;
+        buildThumbs();
+        renderCurrentView();
+      } catch(err) {
+        const stage = wrap.querySelector('.pptx-stage-outer');
+        if(stage) stage.innerHTML = '<div class="dv-msg" style="color:#fca5a5;">⚠️ Không thể đọc tệp PowerPoint: ' + dvEsc(err.message || err) + '</div>';
+      }
+    }
+
+    wrap.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-pptx-act]');
+      if(!btn) return;
+      e.preventDefault();
+      const act = btn.dataset.pptxAct;
+      if(act === 'prev') goToSlide(curSlide - 1);
+      else if(act === 'next') goToSlide(curSlide + 1);
+      else if(act === 'zoom-in'){
+        wrap.dataset.zoomMode = 'manual';
+        wrap.dataset.zoom = String(Math.min(2.0, Math.round((parseFloat(wrap.dataset.zoom || '1') + 0.15) * 100) / 100));
+        updatePptxScale(wrap);
+      } else if(act === 'zoom-out'){
+        wrap.dataset.zoomMode = 'manual';
+        wrap.dataset.zoom = String(Math.max(0.5, Math.round((parseFloat(wrap.dataset.zoom || '1') - 0.15) * 100) / 100));
+        updatePptxScale(wrap);
+      } else if(act === 'zoom-fit'){
+        wrap.dataset.zoomMode = 'fit';
+        wrap.dataset.zoom = '1';
+        updatePptxScale(wrap);
+      } else if(act === 'toggle-thumbs'){
+        const th = wrap.querySelector('.pptx-thumbs');
+        if(th) th.classList.toggle('hidden');
+        setTimeout(() => updatePptxScale(wrap), 40);
+      } else if(act === 'toggle-grid'){
+        const isGrid = wrap.dataset.viewMode === 'grid';
+        wrap.dataset.viewMode = isGrid ? 'slide' : 'grid';
+        btn.classList.toggle('active', !isGrid);
+        renderCurrentView();
+      } else if(act === 'fullscreen'){
+        const isFull = wrap.classList.toggle('pptx-fullscreen');
+        document.body.classList.toggle('dv-lock', isFull);
+        btn.innerHTML = isFull ? '✕ Thoát trình chiếu' : '⛶ Trình chiếu';
+        setTimeout(() => updatePptxScale(wrap), 60);
+      } else if(act === 'download'){
+        const blob = new Blob([wrap._pptxBytes], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = wrap._pptxName;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+        showWvToast('✔ Đang tải xuống: ' + wrap._pptxName);
+      } else if(act === 'open-local'){
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.pptx,.ppsx,.potx,application/vnd.openxmlformats-officedocument.presentationml.presentation';
+        inp.onchange = async () => {
+          const f = inp.files && inp.files[0];
+          if(!f) return;
+          const bytes = new Uint8Array(await f.arrayBuffer());
+          await loadPptxBytes(bytes, f.name);
+          if(wsKey && wsKey !== 'quick' && wsKey !== 'drive' && window.saveAdminFileNow){
+            await window.saveAdminFileNow(wsKey, bytes, f.name, 'pptx');
+          } else {
+            showWvToast('📽️ Đã đọc hoàn chỉnh bài trình chiếu: ' + f.name);
+          }
+        };
+        inp.click();
+      }
+    });
+
+    // Kéo thả file PPTX trực tiếp vào trình đọc
+    wrap.addEventListener('dragover', (e) => { e.preventDefault(); wrap.classList.add('pptx-dragover'); });
+    wrap.addEventListener('dragleave', (e) => { if(!wrap.contains(e.relatedTarget)) wrap.classList.remove('pptx-dragover'); });
+    wrap.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      wrap.classList.remove('pptx-dragover');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if(!f) return;
+      if(!isPptxFileName(f.name)){ showWvToast('⚠️ Vui lòng thả tệp PowerPoint (.pptx)', true); return; }
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      await loadPptxBytes(bytes, f.name);
+      if(wsKey && wsKey !== 'quick' && wsKey !== 'drive' && window.saveAdminFileNow){
+        await window.saveAdminFileNow(wsKey, bytes, f.name, 'pptx');
+      } else {
+        showWvToast('📽️ Đã đọc hoàn chỉnh bài trình chiếu: ' + f.name);
+      }
+    });
+
+    await loadPptxBytes(u8, wrap._pptxName);
+    return wrap;
+  }
+
+  // Tối ưu hoá ảnh PNG quá lớn bên trong file .pptx khi quản trị viên tải lên lưu vào Firestore
+  window.optimizePptxForStorage = async function(u8, maxRawBytes){
+    const targetBytes = maxRawBytes || 2400000;
+    if(!window.JSZip || !u8 || u8.byteLength <= targetBytes) return u8;
+    try {
+      const zip = await JSZip.loadAsync(u8);
+      const mediaNames = Object.keys(zip.files).filter(n => /^ppt\/media\/.+\.(png|bmp|tiff?)$/i.test(n) && !zip.files[n].dir);
+      if(!mediaNames.length) return u8;
+
+      const renames = {};
+      async function compressPass(maxDim, quality){
+        for(const name of mediaNames){
+          const fileObj = zip.file(name);
+          if(!fileObj) continue;
+          const raw = await fileObj.async('uint8array');
+          if(raw.byteLength < 180000) continue;
+          const blob = new Blob([raw], { type: pptxMimeForPath(name) });
+          const url = URL.createObjectURL(blob);
+          try {
+            const img = await new Promise((ok, no) => {
+              const i = new Image();
+              i.onload = () => ok(i);
+              i.onerror = no;
+              i.src = url;
+            });
+            const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            const cw = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+            const ch = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+            const cv = document.createElement('canvas');
+            cv.width = cw; cv.height = ch;
+            const cx = cv.getContext('2d');
+            cx.fillStyle = '#FFFFFF';
+            cx.fillRect(0, 0, cw, ch);
+            cx.drawImage(img, 0, 0, cw, ch);
+            const jpgBlob = await new Promise(res => cv.toBlob(res, 'image/jpeg', quality));
+            if(jpgBlob && jpgBlob.size < raw.byteLength * 0.85){
+              const jpgU8 = new Uint8Array(await jpgBlob.arrayBuffer());
+              const newName = name.replace(/\.(png|bmp|tiff?)$/i, '.jpg');
+              zip.remove(name);
+              zip.file(newName, jpgU8, { compression: 'STORE' });
+              renames[name.split('/').pop()] = newName.split('/').pop();
+            }
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+        // Update .rels references & [Content_Types].xml
+        const renameKeys = Object.keys(renames);
+        if(renameKeys.length){
+          const relFiles = Object.keys(zip.files).filter(n => n.endsWith('.rels'));
+          for(const rf of relFiles){
+            let txt = await zip.file(rf).async('string');
+            let changed = false;
+            renameKeys.forEach(oldBase => {
+              if(txt.includes(oldBase)){
+                txt = txt.split(oldBase).join(renames[oldBase]);
+                changed = true;
+              }
+            });
+            if(changed) zip.file(rf, txt);
+          }
+          const ctFile = zip.file('[Content_Types].xml');
+          if(ctFile){
+            let ct = await ctFile.async('string');
+            if(!/Extension="jpg"/i.test(ct)){
+              ct = ct.replace('</Types>', '<Default Extension="jpg" ContentType="image/jpeg"/></Types>');
+              zip.file('[Content_Types].xml', ct);
+            }
+          }
+        }
+      }
+
+      await compressPass(1400, 0.82);
+      let out = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+      if(out.byteLength > targetBytes){
+        // Re-compress JPEGs slightly smaller if still above target
+        const jpgNames = Object.keys(zip.files).filter(n => /^ppt\/media\/.+\.(jpg|jpeg)$/i.test(n) && !zip.files[n].dir);
+        for(const name of jpgNames){
+          const raw = await zip.file(name).async('uint8array');
+          if(raw.byteLength < 120000) continue;
+          const url = URL.createObjectURL(new Blob([raw], { type: 'image/jpeg' }));
+          try {
+            const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+            const scale = Math.min(1, 1080 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            const jb = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.72));
+            if(jb && jb.size < raw.byteLength) zip.file(name, new Uint8Array(await jb.arrayBuffer()), { compression: 'STORE' });
+          } finally { URL.revokeObjectURL(url); }
+        }
+        out = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+      }
+      return out;
+    } catch(err) {
+      console.warn('optimizePptxForStorage fallback:', err);
+      return u8;
+    }
+  };
+
+  // Mở nhanh bất kỳ file PowerPoint (.pptx) nào trên trang Tin học
+  window.openQuickPptxReader = function(){
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = '.pptx,.ppsx,.potx,application/vnd.openxmlformats-officedocument.presentationml.presentation';
+    inp.onchange = async () => {
+      const f = inp.files && inp.files[0];
+      if(!f) return;
+      const u8 = new Uint8Array(await f.arrayBuffer());
+      let host = document.getElementById('quickPptxHost');
+      if(!host){
+        const sec = document.querySelector('#view-tinhoc #tin-hoc .card');
+        if(!sec) return;
+        host = document.createElement('div');
+        host.id = 'quickPptxHost';
+        host.style.marginBottom = '18px';
+        const grid = document.getElementById('itGrid');
+        sec.insertBefore(host, grid);
+      }
+      host.innerHTML = '';
+      await renderPptxViewerInto(host, u8, f.name, 'quick');
+      host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showWvToast('📽️ Đã đọc hoàn chỉnh bài trình chiếu: ' + f.name);
+    };
+    inp.click();
+  };
+
   // ===== PHÂN TÍCH MỌI ĐỊNH DẠNG LINK GOOGLE DRIVE / DOCS / SHEETS / SLIDES =====
   window.ADMIN_UPLOADED_FILES = window.ADMIN_UPLOADED_FILES || {};
 
@@ -3340,16 +5256,33 @@
       return;
     }
 
-    // 3. Google Slides
+    // 3. Google Slides -> ưu tiên tải bản .pptx đọc hoàn chỉnh, fallback iframe Google Slides
     if(type === 'gslide'){
-      const box = document.createElement('div');
-      box.className = 'drv-embed-box';
-      box.innerHTML =
-        '<div class="drv-embed-bar"><strong>📽️ Google Slides</strong>' +
-          '<div class="drv-embed-actions"><a href="https://docs.google.com/presentation/d/' + id + '/edit" target="_blank" rel="noopener">🔗 Mở trong Google Slides ↗</a></div>' +
-        '</div>' +
-        '<iframe class="drv-embed-frame" src="https://docs.google.com/presentation/d/' + id + '/preview" allowfullscreen title="Google Slides"></iframe>';
-      body.appendChild(box);
+      const host = document.createElement('div');
+      host.style.marginTop = '14px';
+      host.innerHTML = '<div class="dv-msg">📽️ Đang tải Google Slides để hiển thị bài trình chiếu hoàn chỉnh…</div>';
+      body.appendChild(host);
+      try {
+        const metaUrl = 'https://www.googleapis.com/drive/v3/files/' + id + '?supportsAllDrives=true&fields=name&key=' + DRIVE_API_KEY;
+        let fName = 'Google-Slides.pptx';
+        try { const mr = await fetch(metaUrl); const mj = await mr.json(); if(mr.ok && mj.name) fName = mj.name + '.pptx'; } catch(_){}
+        const expUrl = 'https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation&key=' + DRIVE_API_KEY;
+        const r = await fetch(expUrl);
+        if(!r.ok) throw new Error('Drive API ' + r.status);
+        const buf = await r.arrayBuffer();
+        if(isStale()) return;
+        host.innerHTML = '';
+        await renderPptxViewerInto(host, new Uint8Array(buf), fName, wsKey);
+      } catch(_) {
+        if(isStale()) return;
+        host.innerHTML =
+          '<div class="drv-embed-box">' +
+            '<div class="drv-embed-bar"><strong>📽️ Google Slides</strong>' +
+              '<div class="drv-embed-actions"><a href="https://docs.google.com/presentation/d/' + id + '/edit" target="_blank" rel="noopener">🔗 Mở trong Google Slides ↗</a></div>' +
+            '</div>' +
+            '<iframe class="drv-embed-frame" src="https://docs.google.com/presentation/d/' + id + '/preview" allowfullscreen title="Google Slides"></iframe>' +
+          '</div>';
+      }
       return;
     }
 
@@ -3375,6 +5308,22 @@
       const fName = (meta && meta.name) ? meta.name : 'Tai-lieu-Google-Drive';
       const mime = (meta && meta.mimeType) ? meta.mimeType : '';
       const isExcel = /spreadsheet|excel/i.test(mime) || isExcelFileName(fName);
+      const isPptx = /presentation|powerpoint/i.test(mime) || isPptxFileName(fName);
+
+      if(isPptx){
+        try {
+          const dlUrl = mime === 'application/vnd.google-apps.presentation'
+            ? ('https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation&key=' + DRIVE_API_KEY)
+            : ('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&key=' + DRIVE_API_KEY);
+          const r = await fetch(dlUrl);
+          if(!r.ok) throw new Error('Drive API ' + r.status);
+          const buf = await r.arrayBuffer();
+          if(isStale()) return;
+          host.innerHTML = '';
+          await renderPptxViewerInto(host, new Uint8Array(buf), isPptxFileName(fName) ? fName : (fName + '.pptx'), wsKey);
+          return;
+        } catch(_) {}
+      }
 
       if(isExcel){
         try {
@@ -3434,8 +5383,9 @@
             const buf = await res.arrayBuffer();
             const u8 = new Uint8Array(buf);
             let sig = inspectDocSignature(u8, p);
-            if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
-            if(sig === 'docx' || sig === 'doc' || sig === 'pdf' || sig === 'xlsx' || sig === 'xls' || sig === 'csv'){
+            if(sig === 'docx' && await isZipPptx(u8)) sig = 'pptx';
+            else if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
+            if(sig === 'docx' || sig === 'doc' || sig === 'pdf' || sig === 'xlsx' || sig === 'xls' || sig === 'csv' || sig === 'pptx'){
               const result = { ok: true, bytes: u8, sig, source: p, cfg };
               WORD_BUFFER_CACHE.set(cacheKey, result);
               return result;
@@ -4299,9 +6249,12 @@
       const slot = document.querySelector('.report-slot[data-ws="'+wsKey+'"]');
       const wrap = slot && slot.querySelector('.word-viewer-wrap');
       const xlWrap = slot && slot.querySelector('.excel-viewer-wrap');
-      const loaded = (xlWrap && xlWrap._excelBytes)
-        ? { ok: true, bytes: xlWrap._excelBytes, sig: 'xlsx', fileName: xlWrap._excelName }
-        : ((wrap && wrap._customLoaded) ? wrap._customLoaded : await loadLessonWordBinary(wsKey));
+      const pptWrap = slot && slot.querySelector('.pptx-viewer-wrap');
+      const loaded = (pptWrap && pptWrap._pptxBytes)
+        ? { ok: true, bytes: pptWrap._pptxBytes, sig: 'pptx', fileName: pptWrap._pptxName }
+        : ((xlWrap && xlWrap._excelBytes)
+          ? { ok: true, bytes: xlWrap._excelBytes, sig: 'xlsx', fileName: xlWrap._excelName }
+          : ((wrap && wrap._customLoaded) ? wrap._customLoaded : await loadLessonWordBinary(wsKey)));
       if(!loaded || !loaded.ok || !loaded.bytes || loaded.bytes.byteLength === 0){
         showWvToast('⚠️ Chưa có tài liệu Word tải xuống cho ' + cfg.shortLabel + '.', true);
         if(slot){
@@ -4313,9 +6266,11 @@
         }
         return;
       }
-      const isXl = loaded.sig === 'xlsx' || loaded.sig === 'xls' || loaded.sig === 'csv' || isExcelFileName(loaded.fileName || cfg.downloadName);
+      const isPpt = loaded.sig === 'pptx' || isPptxFileName(loaded.fileName || cfg.downloadName);
+      const isXl = !isPpt && (loaded.sig === 'xlsx' || loaded.sig === 'xls' || loaded.sig === 'csv' || isExcelFileName(loaded.fileName || cfg.downloadName));
       const blob = new Blob([loaded.bytes], {
-        type: isXl ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        type: isPpt ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+          : (isXl ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -4472,21 +6427,22 @@
       } else if(act === 'open-local'){
         const inp = document.createElement('input');
         inp.type = 'file';
-        inp.accept = '.docx,.doc,.xlsx,.xls,.xlsm,.csv,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';
+        inp.accept = '.pptx,.docx,.doc,.xlsx,.xls,.xlsm,.csv,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';
         inp.onchange = async () => {
           const f = inp.files && inp.files[0];
           if(!f) return;
           const buf = await f.arrayBuffer();
           const u8 = new Uint8Array(buf);
           let sig = inspectDocSignature(u8, f.name);
-          if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
-          if(sig === 'xlsx' || sig === 'xls' || sig === 'csv'){
+          if(sig === 'docx' && await isZipPptx(u8)) sig = 'pptx';
+          else if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
+          if(sig === 'pptx' || sig === 'xlsx' || sig === 'xls' || sig === 'csv'){
             const cfg = getWordConfig(wsKey);
             WORD_BUFFER_CACHE.set(wsKey + '::' + cfg.filePath, { ok: true, bytes: u8, sig, source: f.name, fileName: f.name, cfg });
             const slot = wrap.closest('.report-slot');
             if(slot) renderReportInto(slot.querySelector('.report-slot-body'), '', wsKey);
             if(window.saveAdminFileNow) await window.saveAdminFileNow(wsKey, u8, f.name, sig);
-            else showWvToast('📊 Đã đọc hoàn chỉnh tệp Excel: ' + f.name);
+            else showWvToast((sig === 'pptx' ? '📽️ Đã đọc hoàn chỉnh PowerPoint: ' : '📊 Đã đọc hoàn chỉnh tệp Excel: ') + f.name);
             return;
           }
           wrap._customLoaded = { ok: true, bytes: u8, sig, fileName: f.name };
@@ -4509,7 +6465,25 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    const fullPptx = document.querySelector('.pptx-viewer-wrap.pptx-fullscreen');
+    if(fullPptx && (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown')){
+      e.preventDefault();
+      if(fullPptx._pptxGoTo) fullPptx._pptxGoTo((fullPptx._pptxCurSlide || 0) + 1);
+      return;
+    }
+    if(fullPptx && (e.key === 'ArrowLeft' || e.key === 'PageUp')){
+      e.preventDefault();
+      if(fullPptx._pptxGoTo) fullPptx._pptxGoTo((fullPptx._pptxCurSlide || 0) - 1);
+      return;
+    }
     if(e.key === 'Escape'){
+      if(fullPptx){
+        fullPptx.classList.remove('pptx-fullscreen');
+        document.body.classList.remove('dv-lock');
+        const btn = fullPptx.querySelector('[data-pptx-act="fullscreen"]');
+        if(btn) btn.innerHTML = '⛶ Trình chiếu';
+        setTimeout(() => updatePptxScale(fullPptx), 50);
+      }
       const fullXl = document.querySelector('.excel-viewer-wrap.xl-fullscreen');
       if(fullXl){
         fullXl.classList.remove('xl-fullscreen');
@@ -4530,6 +6504,7 @@
 
   window.addEventListener('resize', () => {
     document.querySelectorAll('.word-viewer-wrap').forEach(w => updateViewerScale(w));
+    document.querySelectorAll('.pptx-viewer-wrap').forEach(w => updatePptxScale(w));
   });
 
   function renderReportInto(body, link, explicitWsKey){
@@ -4555,13 +6530,18 @@
 
       const hasAdminUpload = !!(window.ADMIN_UPLOADED_FILES && window.ADMIN_UPLOADED_FILES[wsKey] && window.ADMIN_UPLOADED_FILES[wsKey].bytes);
       const hasWordFile = !!(loaded && loaded.ok && loaded.bytes && loaded.bytes.byteLength > 0);
+      const isPptxFile = !!(hasWordFile && loaded.sig === 'pptx');
       const isExcelFile = !!(hasWordFile && (loaded.sig === 'xlsx' || loaded.sig === 'xls' || loaded.sig === 'csv'));
 
       // CHỈ HIỂN THỊ DUY NHẤT 1 KHỐI NỘI DUNG (không bao giờ ghép 2 khối dính liền nhau)
-      if(hasAdminUpload && isExcelFile){
+      if(hasAdminUpload && isPptxFile){
+        await renderPptxViewerInto(body, loaded.bytes, loaded.fileName || cfg.downloadName || 'bai-trinh-chieu.pptx', wsKey);
+      } else if(hasAdminUpload && isExcelFile){
         await renderExcelViewerInto(body, loaded.bytes, loaded.fileName || cfg.downloadName || 'bang-tinh.xlsx', wsKey);
       } else if(hasOtherDrive){
         await renderDriveResourceInto(body, parsedDrive, wsKey, seq);
+      } else if(isPptxFile){
+        await renderPptxViewerInto(body, loaded.bytes, loaded.fileName || cfg.downloadName || 'bai-trinh-chieu.pptx', wsKey);
       } else if(isExcelFile){
         await renderExcelViewerInto(body, loaded.bytes, loaded.fileName || cfg.downloadName || 'bang-tinh.xlsx', wsKey);
       } else if(hasWordFile || gdocId){
@@ -4628,7 +6608,7 @@
           '<strong>📄 Báo cáo Word cho ' + dvEsc(cfg.shortLabel) + ' đang được cập nhật</strong>' +
           'Hiện tại chưa có tệp <code>' + dvEsc(cfg.filePath) + '</code> trong thư mục <code>files/</code>.<br>' +
           'Bạn có thể bấm nút bên dưới để mở hoặc chuyển đổi tệp <code>.doc</code> / <code>.docx</code> từ máy tính:' +
-          '<div style="margin-top:12px;"><button type="button" class="btn-word-view" data-wv-action="open-empty" data-ws="'+wsKey+'">📂 Mở tệp Word (.docx/.doc) hoặc Excel (.xlsx/.xls) từ máy</button></div>';
+          '<div style="margin-top:12px;"><button type="button" class="btn-word-view" data-wv-action="open-empty" data-ws="'+wsKey+'">📂 Mở tệp PowerPoint (.pptx), Word (.docx) hoặc Excel (.xlsx) từ máy</button></div>';
         body.appendChild(emptyBox);
       }
 
@@ -4642,10 +6622,12 @@
 
       dlBar.innerHTML =
         '<div class="wv-dl-info">' +
-          '<h4 class="wv-dl-title">' + (isExcelFile ? '📊 Tải bảng tính thực hành Microsoft Excel — ' : '📥 Tải báo cáo thực hành Microsoft Word — ') + dvEsc(cfg.shortLabel) + '</h4>' +
+          '<h4 class="wv-dl-title">' + (isPptxFile ? '📽️ Tải bài trình chiếu Microsoft PowerPoint — ' : (isExcelFile ? '📊 Tải bảng tính thực hành Microsoft Excel — ' : '📥 Tải báo cáo thực hành Microsoft Word — ')) + dvEsc(cfg.shortLabel) + '</h4>' +
           '<p class="wv-dl-sub">' +
             (hasWordFile
-              ? ('Tệp chuẩn định dạng A4: <code>' + dvEsc(cfg.downloadName) + '</code> (Nguồn: <code>' + dvEsc(cfg.filePath) + '</code> · Tải trực tiếp <code>.docx</code> không cần đăng nhập Google)')
+              ? (isPptxFile
+                  ? ('Tệp bài trình chiếu PowerPoint: <code>' + dvEsc(loaded.fileName || cfg.downloadName) + '</code> · Tải trực tiếp <code>.pptx</code> không cần đăng nhập Google')
+                  : ('Tệp chuẩn định dạng: <code>' + dvEsc(loaded.fileName || cfg.downloadName) + '</code> (Nguồn: <code>' + dvEsc(loaded.source || cfg.filePath) + '</code>)'))
               : ('Trạng thái: <b>Chưa có tài liệu tải xuống</b> (Đường dẫn cấu hình: <code>' + dvEsc(cfg.filePath) + '</code>)')) +
           '</p>' +
           '<div class="wv-missing-alert" style="display:none;margin-top:8px;padding:8px 12px;background:#FDEDEC;border:1px solid #F5B7B1;color:#78281F;font-size:12.5px;border-radius:2px;">' +
@@ -4653,11 +6635,11 @@
           '</div>' +
         '</div>' +
         '<div class="wv-dl-actions">' +
-          (hasWordFile ? '<button type="button" class="btn-word-view" data-wv-action="view-word" data-ws="'+wsKey+'">' + (isExcelFile ? '📊 Xem bảng tính Excel' : '📄 Xem báo cáo Word') + '</button>' : '') +
+          (hasWordFile ? '<button type="button" class="btn-word-view" data-wv-action="view-word" data-ws="'+wsKey+'">' + (isPptxFile ? '📽️ Xem bài trình chiếu' : (isExcelFile ? '📊 Xem bảng tính Excel' : '📄 Xem báo cáo Word')) + '</button>' : '') +
           '<button type="button" class="btn-word-download' + (hasWordFile ? '' : ' missing') + '" data-dl-ws="' + wsKey + '" data-wv-action="download" data-ws="'+wsKey+'">' +
-            dvEsc(cfg.btnText) +
+            dvEsc(isPptxFile ? ('⬇ Tải PowerPoint (.pptx)') : cfg.btnText) +
           '</button>' +
-          (hasWordFile && !isExcelFile ? '<button type="button" class="btn-pdf-download" data-wv-action="download-pdf" data-ws="'+wsKey+'">📕 Tải bản PDF (.pdf)</button>' : '') +
+          (hasWordFile && !isExcelFile && !isPptxFile ? '<button type="button" class="btn-pdf-download" data-wv-action="download-pdf" data-ws="'+wsKey+'">📕 Tải bản PDF (.pdf)</button>' : '') +
           externalLinkHtml +
         '</div>';
 
@@ -4668,14 +6650,15 @@
   window.openLocalWordInEmptySlot = function(wsKey){
     const inp = document.createElement('input');
     inp.type = 'file';
-    inp.accept = '.docx,.doc,.xlsx,.xls,.xlsm,.csv';
+    inp.accept = '.pptx,.docx,.doc,.xlsx,.xls,.xlsm,.csv';
     inp.onchange = async () => {
       const f = inp.files && inp.files[0];
       if(!f) return;
       const buf = await f.arrayBuffer();
       let u8 = new Uint8Array(buf);
       let sig = inspectDocSignature(u8, f.name);
-      if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
+      if(sig === 'docx' && await isZipPptx(u8)) sig = 'pptx';
+      else if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
       let fName = f.name;
       if(sig === 'doc'){
         const conv = await convertOle2DocToDocxBytes(u8, f.name);
@@ -4693,7 +6676,7 @@
         if(window.saveAdminFileNow){
           await window.saveAdminFileNow(wsKey, u8, fName, sig);
         } else {
-          showWvToast((sig==='xlsx'||sig==='xls'||sig==='csv' ? '📊 Đã đọc hoàn chỉnh tệp Excel: ' : '📄 Đã nạp tệp Word: ') + fName);
+          showWvToast((sig==='pptx' ? '📽️ Đã đọc hoàn chỉnh PowerPoint: ' : (sig==='xlsx'||sig==='xls'||sig==='csv' ? '📊 Đã đọc hoàn chỉnh tệp Excel: ' : '📄 Đã nạp tệp Word: ')) + fName);
         }
       }
     };
@@ -4705,19 +6688,20 @@
     const wsKey = n === 3 ? 'ws5' : ('th' + n);
     const target = n === 3 ? 'view-ws5' : ('view-th' + n);
     const up = window.ADMIN_UPLOADED_FILES && window.ADMIN_UPLOADED_FILES[wsKey];
-    const isExcel = (n === 5) || !!(up && (up.sig === 'xlsx' || up.sig === 'xls' || up.sig === 'csv')) || /spreadsheets/i.test(TINHOC_REPORTS[n] || '');
+    const isPptx = !!(up && up.sig === 'pptx') || /presentation/i.test(TINHOC_REPORTS[n] || '');
+    const isExcel = !isPptx && ((n === 5) || !!(up && (up.sig === 'xlsx' || up.sig === 'xls' || up.sig === 'csv')) || /spreadsheets/i.test(TINHOC_REPORTS[n] || ''));
     const desc = n === 3
       ? 'Đập tan tin giả bằng toán tử tìm kiếm nâng cao &amp; bộ lọc CRAAP; thiết lập không gian lưu trữ Drive chuẩn và quy tắc đặt tên tệp.'
-      : (n === 5
+      : (n === 5 && !isPptx
           ? 'Năng lực số – Bài 5: Sáng tạo nội dung số (5.2. Tạo và xử lý bảng tính dữ liệu Microsoft Excel — đọc đầy đủ mọi ô, công thức &amp; 3 sheet).'
-          : 'Báo cáo thực hành Tin học – Bài ' + n + '.');
-    const cardThumbBg = isExcel ? 'linear-gradient(135deg,#1D6F42,#132238)' : 'linear-gradient(135deg,#D9642C,#132238)';
-    const cardDlLabel = isExcel ? ('⬇ Tải Excel Bài ' + n + ' (.xlsx)') : ('⬇ Tải Word Bài ' + n + ' (.docx)');
+          : (isPptx ? ('Bài trình chiếu PowerPoint – Bài ' + n + ' (đọc trực tiếp đầy đủ slide, ảnh, bảng, biểu đồ &amp; âm thanh).') : ('Báo cáo thực hành Tin học – Bài ' + n + '.')));
+    const cardThumbBg = isPptx ? 'linear-gradient(135deg,#B7472A,#132238)' : (isExcel ? 'linear-gradient(135deg,#1D6F42,#132238)' : 'linear-gradient(135deg,#D9642C,#132238)');
+    const cardDlLabel = isPptx ? ('⬇ Tải PowerPoint Bài ' + n + ' (.pptx)') : (isExcel ? ('⬇ Tải Excel Bài ' + n + ' (.xlsx)') : ('⬇ Tải Word Bài ' + n + ' (.docx)'));
     const hasFile = !!(n === 3 || n === 5 || TINHOC_REPORTS[n] || up);
-    const titleSuffix = TT[n] ? (' — ' + TT[n].replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')) : (n === 5 ? ' — Bảng tính Excel (Năng lực số 5.2)' : '');
-    return '<div class="wcard" data-th-n="' + n + '"><div class="thumb" data-ce style="background:' + cardThumbBg + ';">' + (isExcel ? ('EXCEL · BÀI ' + n) : ('TIN HỌC · BÀI ' + n)) + '</div>' +
+    const titleSuffix = TT[n] ? (' — ' + TT[n].replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')) : (n === 5 && !isPptx ? ' — Bảng tính Excel (Năng lực số 5.2)' : '');
+    return '<div class="wcard" data-th-n="' + n + '"><div class="thumb" data-ce style="background:' + cardThumbBg + ';">' + (isPptx ? ('POWERPOINT · BÀI ' + n) : (isExcel ? ('EXCEL · BÀI ' + n) : ('TIN HỌC · BÀI ' + n))) + '</div>' +
       '<div class="body"><h3 data-ce>Bài ' + n + titleSuffix + '</h3><p data-ce>' + desc + '</p>' +
-      '<div class="wcard-actions"><button class="wlink" onclick="switchView(\'' + target + '\')">' + (isExcel ? '📊 Xem bảng tính Excel →' : '👉 Xem báo cáo →') + '</button>' +
+      '<div class="wcard-actions"><button class="wlink" onclick="switchView(\'' + target + '\')">' + (isPptx ? '📽️ Xem bài trình chiếu →' : (isExcel ? '📊 Xem bảng tính Excel →' : '👉 Xem báo cáo →')) + '</button>' +
       '<button type="button" class="wlink-dl' + (hasFile ? '' : ' missing') + '" data-wv-action="download" data-ws="' + wsKey + '">' + cardDlLabel + '</button></div></div></div>';
   }
 
@@ -5334,7 +7318,8 @@ else{
         if(!fullB64) return;
         const bytes = await decodeStoredFile({ gz: d.gz, b64: fullB64 });
         let sig = inspectDocSignature(bytes, d.name);
-        if(sig === 'docx' && await isZipXlsx(bytes)) sig = 'xlsx';
+        if(sig === 'docx' && await isZipPptx(bytes)) sig = 'pptx';
+        else if(sig === 'docx' && await isZipXlsx(bytes)) sig = 'xlsx';
         window.ADMIN_UPLOADED_FILES[wsKey] = { bytes, name: d.name, sig };
         WORD_BUFFER_CACHE.clear();
         loadedAny = true;
@@ -5377,12 +7362,18 @@ else{
     }
     try {
       showWvToast('⏳ Đang nén và lưu vĩnh viễn "' + fileName + '" lên web…');
-      const packed = await gzipToBase64(u8);
+      let saveBytes = u8;
+      let packed = await gzipToBase64(saveBytes);
+      if(packed.b64.length > 4800000 && sig === 'pptx' && window.optimizePptxForStorage){
+        showWvToast('⏳ File PowerPoint có ảnh dung lượng lớn — đang tối ưu ảnh để lưu vĩnh viễn lên web…');
+        saveBytes = await window.optimizePptxForStorage(u8, 2400000);
+        packed = await gzipToBase64(saveBytes);
+      }
       if(packed.b64.length > 4800000){
-        showWvToast('⚠️ Tệp quá lớn (> 3.5 MB). Hãy tải lên Google Drive rồi gắn link trong mục 🔗 Drive!', true);
+        showWvToast('⚠️ Tệp vẫn quá lớn sau khi tối ưu (> 3.5 MB). Hãy tải lên Google Drive rồi gắn link trong mục 🔗 Drive!', true);
         return;
       }
-      window.ADMIN_UPLOADED_FILES[wsKey] = { bytes: u8, name: fileName, sig };
+      window.ADMIN_UPLOADED_FILES[wsKey] = { bytes: saveBytes, name: fileName, sig };
       pendingFiles.set(wsKey, { name: fileName, gz: packed.gz, b64: packed.b64 });
       removedFiles.delete(wsKey);
       linkOverrides['file_' + wsKey] = fileName;
@@ -5420,15 +7411,21 @@ else{
       const f = lpFileInput.files && lpFileInput.files[0];
       if(!f) return;
       const buf = await f.arrayBuffer();
-      const u8 = new Uint8Array(buf);
-      const packed = await gzipToBase64(u8);
+      let u8 = new Uint8Array(buf);
+      let sig = inspectDocSignature(u8, f.name);
+      if(sig === 'docx' && await isZipPptx(u8)) sig = 'pptx';
+      else if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
+      let packed = await gzipToBase64(u8);
+      if(packed.b64.length > 4800000 && sig === 'pptx' && window.optimizePptxForStorage){
+        setLpStatus('⏳ Đang tối ưu ảnh dung lượng lớn trong file PowerPoint để lưu lên web…', 'ok');
+        u8 = await window.optimizePptxForStorage(u8, 2400000);
+        packed = await gzipToBase64(u8);
+      }
       if(packed.b64.length > 4800000){
         setLpStatus('⚠️ Tệp quá lớn sau khi nén (> 3.5 MB). Hãy dùng link Google Drive ở mục 1 để gắn tệp lớn!', 'err');
         clearStagedFile();
         return;
       }
-      let sig = inspectDocSignature(u8, f.name);
-      if(sig === 'docx' && await isZipXlsx(u8)) sig = 'xlsx';
       stagedFile = { bytes: u8, name: f.name, sig, packed };
       if(lpFileLabel) lpFileLabel.textContent = '📎 ' + f.name + ' (' + Math.max(1, Math.round(u8.byteLength/1024)) + ' KB)';
       if(lpFilePill) lpFilePill.classList.add('show');
@@ -5520,7 +7517,7 @@ else{
     getAllViewIds().forEach(id=>{
       const c=$(id).cloneNode(true);
       c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-      c.querySelectorAll('.drive-panel,.drv-embed-box,.word-viewer-wrap,.excel-viewer-wrap,#quickExcelHost,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group').forEach(d=>d.remove());
+      c.querySelectorAll('.drive-panel,.drv-embed-box,.word-viewer-wrap,.excel-viewer-wrap,.pptx-viewer-wrap,#quickExcelHost,#quickPptxHost,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group').forEach(d=>d.remove());
       c.querySelectorAll('a[data-orig]').forEach(a=>{ a.textContent=a.dataset.orig; a.removeAttribute('data-orig'); });
       c.querySelectorAll('.dropdown.open').forEach(d=>d.classList.remove('open'));
       c.querySelectorAll('.tabs').forEach(g=>g.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0)));
@@ -5540,7 +7537,7 @@ else{
 
   /* ===== ADMIN: sửa/xoá bất kỳ thứ gì trong chế độ sửa ===== */
   const bUndo=$('btnUndo'), trash=[];
-  const LOCK='button,.photo-ui,.drive-panel,.drv-embed-box,.word-viewer-wrap,.excel-viewer-wrap,#quickExcelHost,.xl-quick-bar,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group,input,select,textarea,iframe,img,.row-del,.wcard-del,.li-del';
+  const LOCK='button,.photo-ui,.drive-panel,.drv-embed-box,.word-viewer-wrap,.excel-viewer-wrap,.pptx-viewer-wrap,#quickExcelHost,#quickPptxHost,.xl-quick-bar,.wv-download-bar,.wv-empty-state,.wlink-dl,.top-dl-group,input,select,textarea,iframe,img,.row-del,.wcard-del,.li-del';
   const BLK='tr,table,h1,h2,h3,h4,li,p,pre,figure,.step,.lessons-box,.rule-box,.wcard,.card,section,.tag';
   const lock=r=>{ if(r.matches&&r.matches(LOCK)) r.setAttribute('contenteditable','false'); r.querySelectorAll&&r.querySelectorAll(LOCK).forEach(e=>e.setAttribute('contenteditable','false')); };
   const mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) lock(n); })));
